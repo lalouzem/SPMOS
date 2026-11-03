@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Révision — Marketing Social & Comportements de Santé (L3 SSS)</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" href="icon-192.png">
+<meta name="theme-color" content="#0f5257">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@500;700&family=Open+Sans:wght@400;600;700&display=swap">
+<style>
+:root{
+--paper:#F4F7F6;--card:#FFFFFF;--ink:#17282C;--muted:#58696D;--line:#D3DDDA;
+--qamar:#0f5257;--qamar-soft:#e6f2f2;--on-qamar:#FFFFFF;
+--shams:#D96B27;--shams-soft:#FDECE3;
+--ok:#2B7A4B;--ok-soft:#DCF2E4;--ko:#B83A2E;--ko-soft:#FADCD9;
+--la:"Open Sans",system-ui,-apple-system,sans-serif;
+--ti:"Comfortaa",system-ui,sans-serif;
+color-scheme:light;box-sizing:border-box;
+}
+@media
+(prefers-color-scheme:dark){:root:not([data-theme="light"]){--paper:#0D1517;--card:#152225;--ink:#E3ECE9;--muted:#8BA0A3;--line:#26383C;--qamar:
+#3db2b8;--qamar-soft:#173235;--on-qamar:#0D1517;--shams:#F28945;--shams-soft:#3A2214;--ok:#52C87E;--ok-soft:#133822;--ko:#EC6B5E;--ko-soft
+:#421B17;color-scheme:dark}}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 16px/1.55 var(--la)}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;-webkit-tap-highlight-color:transparent}
+.top{position:sticky;top:0;z-index:10;background:var(--paper);border-bottom:1px solid var(--line)}
+.topin{max-width:800px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:12px}
+.home{border:0;background:none;color:var(--qamar);font-weight:700;padding:6px 0}
+body[data-view="home"] .home{visibility:hidden}
+.hint{flex:1;text-align:center;font-size:13px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.clock{font-weight:700;font-size:16px;font-family:var(--ti)}
+.pz{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:3px 10px;font-size:12px}
+.hourwrap{max-width:800px;margin:0 auto;padding:0 16px 8px}
+.hour{position:relative;height:4px;border-radius:2px;background:var(--line)}
+.hour i{position:absolute;top:0;bottom:0;left:0;width:0;background:var(--shams);border-radius:2px}
+.wrap{max-width:800px;margin:0 auto;padding:18px 16px 60px}
+.intro{text-align:center;padding:10px 0 20px}
+h1{font-family:var(--ti);font-size:clamp(22px,5vw,28px);margin:4px 0 10px;line-height:1.25;color:var(--qamar)}
+.lead{max-width:38em;margin:0 auto 16px;color:var(--muted);font-size:15px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:8px 16px;border-radius:999px;border:1.5px solid
+var(--qamar);background:transparent;color:var(--qamar);font-weight:600;text-decoration:none}
+.btn.solid{background:var(--qamar);color:var(--on-qamar)}
+.btn.big{min-height:50px;padding:10px 24px;font-size:17px}
+.btn.danger{border-color:var(--ko);color:var(--ko)}
+
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.toolbar{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:20px}
+.dash{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-bottom:20px}
+.dcard{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;text-align:center}
+.dval{font-size:24px;font-weight:700;font-family:var(--ti);color:var(--qamar)}
+.dlbl{font-size:12px;color:var(--muted)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin:16px 0}
+.card.resume{border-color:var(--shams);box-shadow:0 0 0 3px var(--shams-soft)}
+.card h2{font-family:var(--ti);font-size:18px;margin:0 0 10px;color:var(--ink)}
+.steps{list-style:none;margin:0;padding:0}
+.step{display:flex;gap:12px;padding:16px 0;border-top:1px solid var(--line)}
+.num{flex:none;width:36px;height:36px;border-radius:50%;border:1.5px solid
+var(--qamar);color:var(--qamar);display:grid;place-items:center;font-weight:700;font-size:15px;font-family:var(--ti)}
+.step.done .num{background:var(--ok);border-color:var(--ok);color:#fff}
+.step.locked .num{border-color:var(--line);color:var(--muted)}
+.sbody{flex:1;min-width:0}
+.stitle{font-weight:700;font-size:17px;font-family:var(--ti)}
+.sub{font-weight:400;font-size:14px;color:var(--muted);display:block;margin-top:2px}
+.meta{color:var(--muted);font-size:13px;margin-top:4px}
+.sact{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.bar h1{margin:0;font-size:20px}
+.prog{height:6px;border-radius:3px;background:var(--line);overflow:hidden;margin-bottom:16px}
+.prog i{display:block;height:100%;width:0;background:var(--ok);transition:width .3s}
+.q{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:14px}
+.qtxt{font-size:17px;font-weight:600;line-height:1.45;margin-bottom:12px}
+.opts{display:grid;grid-template-columns:1fr;gap:8px;margin-bottom:14px}
+.opt{min-height:48px;padding:10px 14px;border-radius:12px;border:1.5px solid
+var(--line);background:var(--card);font-size:15px;line-height:1.4;text-align:left;display:flex;align-items:center}
+.opt:disabled{cursor:default;color:var(--ink)}
+.opt.ok{border-color:var(--ok);background:var(--ok-soft)}
+.opt.ko{border-color:var(--ko);background:var(--ko-soft)}
+.fb{margin-top:14px;text-align:left}
+.verdict{font-weight:700;font-size:17px;font-family:var(--ti);margin-bottom:6px}
+.verdict.good{color:var(--ok)}
+.verdict.bad{color:var(--ko)}
+.expl{font-size:14px;color:var(--ink);background:var(--paper);padding:12px;border-radius:10px;border-left:4px solid var(--qamar)}
+.end{text-align:center;padding:10px 0}
+.score{font-size:52px;font-weight:700;line-height:1;font-family:var(--ti);color:var(--qamar);margin-bottom:6px}
+.errs{text-align:left;margin-top:24px}
+.corr{padding:12px 0;border-bottom:1px solid var(--line)}
+.cbad{color:var(--ko);font-size:14px}
+.cgood{color:var(--ok);font-size:14px}
+.tag{display:inline-block;padding:2px
+8px;border-radius:6px;font-size:11px;font-weight:700;background:var(--qamar-soft);color:var(--qamar);margin-right:6px}
+textarea.input-open{width:100%;min-height:120px;padding:12px;border-radius:10px;border:1.5px solid
+var(--line);background:var(--card);resize:vertical;margin-bottom:10px}
+.rubric{background:var(--qamar-soft);border-radius:10px;padding:12px;margin-top:10px;font-size:14px}
+.rubric ul{margin:6px 0 0;padding-left:18px}
+
+/* Ajouts : affichage des fiches, corrections, zones sûres */
+.lc{white-space:pre-line}
+.code{min-height:44px;padding:8px 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:600 16px/1.2 var(--la);letter-spacing:.14em;text-transform:uppercase;width:12em;max-width:100%}
+.code::placeholder{letter-spacing:normal;text-transform:none;font-weight:400;color:var(--muted)}
+.codeerr{color:var(--ko);text-align:center;margin:10px 0 0}
+.codeerr:empty{display:none}
+a.btn{text-decoration:none}
+.step.now:not(.done) .num{border-color:var(--shams);color:var(--shams);box-shadow:0 0 0 4px var(--shams-soft)}
+.step.locked .stitle{color:var(--muted)}
+.qhead{margin-bottom:10px}
+.toolbar.next{margin-top:14px;margin-bottom:0}
+.btn.danger.armed{background:var(--ko);color:#fff}
+.errs h2{font-size:18px;margin:0 0 4px}
+.corr .qtxt{font-size:16px;margin-bottom:6px}
+.corr .expl{margin-top:8px}
+.tag{display:inline-block;padding:2px 8px;border-radius:6px;font-size:11px;font-weight:700;background:var(--qamar-soft);color:var(--qamar);margin-right:6px}
+@media (prefers-reduced-motion:reduce){.prog i{transition:none}}
+
+:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px);-webkit-text-size-adjust:100%}
+.top{top:env(safe-area-inset-top,0px)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--paper)}
+:root[data-theme="dark"]{--paper:#0D1517;--card:#152225;--ink:#E3ECE9;--muted:#8BA0A3;--line:#26383C;--qamar:
+#3db2b8;--qamar-soft:#173235;--on-qamar:#0D1517;--shams:#F28945;--shams-soft:#3A2214;--ok:#52C87E;--ok-soft:#133822;--ko:#EC6B5E;--ko-soft
+:#421B17;color-scheme:dark}
+</style>
+</head>
+<body data-view="home">
+<header class="top">
+<div class="topin">
+<button class="home" id="homeBtn">← Accueil</button>
+<span class="hint" id="hint">Prêt pour la révision</span>
+<button class="pz" id="pz" hidden>Pause</button>
+<span class="clock" id="clock">00:00</span>
+</div>
+<div class="hourwrap"><div class="hour"><i id="fill"></i></div></div>
+</header>
+<main class="wrap" id="app"></main>
+<script>window.L3CODE={"salt": "ceeb72f2c0e4c386", "key": "revisions-l3-codes", "h": {"data": "60d71cf83ab18915efa4de3e2ae7c570e1eee935aef2269a27dab3c010d76560", "ergonomie": "8e975145ff1da5cea104585067a83e5be329495b0f2e1fd261300d48b21fa9f6", "grh": "2f77ca5c05507a10d4623f327a72a26967263e2965608e43a989ab40ac8697b0", "marketing-social": "d84cb2fee2420e1a316f024dfcd63983f065c6f1f1fea362d67cb5c78d8a4baf"}};</script>
+<script>
+(function(){
+"use strict";
+const CFG = {"key": "marketing-social", "h1": "Marketing Social & Comportements de Santé", "countdown": 0, "goal": 3600, "group": false, "dash": true, "subInline": false, "examN": 20, "hub": true};
+const UNITS = [{"id": 1, "n": 1, "title": "Introduction et paradoxe de départ", "sub": "Défis de la santé publique, prévention et paradoxe comportemental", "lessons": [{"t": "Les défis de la prévention", "c": "• Constat : En France, la prévention représente seulement 2,6 % à 3 % des dépenses de santé (Cour des comptes, 2021). Des résultats jugés médiocres malgré un effort financier global.\n• Le paradoxe de départ : « Pourquoi ne faisons-nous pas toujours ce que nous savons bon pour nous ? » (ex: tabac, sédentarité, alimentation).\n• Facteurs explicatifs : manques matériels/financiers, facteurs situationnels, sociaux, psychologiques."}], "qs": [{"id": "u1_q1", "lvl": 1, "type": "qcm", "p": "Selon le cours (Cour des comptes, 2021), quelle part des dépenses de santé est consacrée à la prévention en France ?", "o": ["2,6 % à 3 %", "15 % à 20 %", "0,5 % à 1 %", "Environ 50 %"], "a": 0, "e": "La part de la prévention reste très faible (2,6 % à 3 %) malgré son importance stratégique."}, {"id": "u1_q2", "lvl": 1, "type": "vf", "p": "La connaissance scientifique des risques suffit généralement à garantir le changement immédiat de comportement des individus.", "o": ["Vrai", "Faux"], "a": 1, "e": "Faux. C'est le paradoxe de départ : savoir ce qui est bon ne suffit pas à l'appliquer."}, {"id": "u1_q3", "lvl": 2, "type": "qcm", "p": "Quel énoncé caractérise le 'paradoxe de départ' abordé dans ce cours ?", "o": ["Pourquoi ne faisons-nous pas toujours ce que nous savons bon pour nous ?", "Pourquoi la médecine soigne-t-elle gratuitement ?", "Pourquoi le marketing commercial coûte-t-il si cher ?", "Comment supprimer l'ensemble des hôpitaux ?"], "a": 0, "e": "Le paradoxe interroge l'écart entre la connaissance des risques sanitaires et la persistance des comportements néfastes."}, {"id": "u1_q4", "lvl": 2, "type": "hole", "p": "En France, les résultats de la prévention sont jugés _____ malgré un effort financier important.", "o": ["médiocres", "parfaits", "inutiles", "excellents"], "a": 0, "e": "Le rapport de la Cour des comptes qualifie les résultats de la prévention de médiocres."}, {"id": "u1_q5", "lvl": 3, "type": "cas", "p": "Un patient fumeur régulier affirme : 'Je sais très bien que le tabac tue, mais j'en ai besoin pour gérer mon stress'. Comment analyser cette situation au regard du cours ?", "o": [], "a": 0, "e": "Cette situation illustre le paradoxe de départ. La simple information sanitaire (savoir que le tabac tue) se heurte à des déterminants individuels (gestion du stress) et situationnels. Le passage à l'action nécessite de comprendre les mécanismes profonds et d'agir au-delà de la simple information.", "rubric": ["Rappeler le paradoxe de départ (connaissance vs action).", "Identifier les freins individuels (stress, addiction).", "Conclure à l'insuffisance de la simple information."]}]}, {"id": 2, "n": 2, "title": "Analyser un comportement et facteurs d'influence", "sub": "Cas pratique de Léa, facteurs individuels, socio-culturels et situationnels", "lessons": [{"t": "Les trois familles de facteurs d'influence", "c": "• Facteurs individuels : maladie, âge, confiance en soi, émotions, addictions.\n• Facteurs socio-culturels : entourage, famille, amis, réseaux sociaux, mode, désinformation.\n• Facteurs situationnels : environnement physique, période d'examens, stress, contraintes de temps.\n• Leviers : Utilisation de stimuli et de nudges (incitations douces)."}], "qs": [{"id": "u2_q1", "lvl": 1, "type": "qcm", "p": "Dans quelle famille de facteurs classe-t-on l'influence des amis et des réseaux sociaux ?", "o": ["Facteurs socio-culturels", "Facteurs individuels purement biologiques", "Facteurs exclusivement situationnels", "Facteurs financiers et comptables"], "a": 0, "e": "L'entourage, la famille et les réseaux sociaux relèvent des facteurs socio-culturels."}, {"id": "u2_q2", "lvl": 1, "type": "vf", "p": "Un 'nudge' se définit comme une contrainte lourde et punitive imposée par l'État.", "o": ["Vrai", "Faux"], "a": 1, "e": "Faux. Un nudge est une incitation douce qui oriente le choix sans contraindre."}, {"id": "u2_q3", "lvl": 2, "type": "qcm", "p": "La période d'examens et le stress environnemental immédiat d'un étudiant sont rattachés à :", "o": ["Des facteurs situationnels", "Des facteurs socio-culturels de long terme", "Des facteurs génétiques héréditaires", "Des critères exclusivement publicitaires"], "a": 0, "e": "Le contexte, le stress et l'environnement immédiat constituent les facteurs situationnels."}, {"id": "u2_q4", "lvl": 2, "type": "assoc", "p": "Associez chaque élément à sa famille de facteurs :", "o": ["Confiance en soi -> Individuel ; Entourage -> Socio-culturel ; Stress d'un examen -> Situationnel", "Confiance en soi -> Situationnel ; Entourage -> Individuel ; Stress -> Socio-culturel", "Confiance en soi -> Socio-culturel ; Entourage -> Situationnel ; Stress -> Individuel", "Tous ces éléments appartiennent à la même catégorie unique"], "a": 0, "e": "La confiance relève de l'individu, l'entourage de la société/culture, et le stress contextuel de la situation."}, {"id": "u2_q5", "lvl": 3, "type": "cas", "p": "Léa souhaite faire du sport mais renonce car la salle est trop éloignée de chez elle et ses amies n'y vont pas. Analysez ces freins.", "o": [], "a": 0, "e": "Léa fait face à des facteurs situationnels (éloignement géographique de la salle) et à des facteurs socio-culturels (absence de soutien du groupe d'amies). Pour l'aider, il faut agir sur l'accessibilité (place) et le lien social.", "rubric": ["Identifier le frein situationnel (éloignement/accès).", "Identifier le frein socio-culturel (effet d'entourage).", "Proposer des leviers adaptés."]}]}, {"id": 3, "n": 3, "title": "Modèles 1 & 2 : HBM et Théorie Sociale Cognitive", "sub": "Health Belief Model (Janz & Becker) et Théorie de Bandura", "lessons": [{"t": "Modèles de croyances et d'apprentissage", "c": "• Health Belief Model (Janz & Becker, 1984) : Vulnérabilité perçue, gravité perçue, bénéfices perçus, barrières perçues et signaux d'action.\n• Théorie Sociale Cognitive (Bandura, 1986) : Déterminisme réciproque (cognition, comportement, environnement). Apprentissage vicariant (par observation) et auto-efficacité (sentiment de capacité)."}], "qs": [{"id": "u3_q1", "lvl": 1, "type": "qcm", "p": "Dans le Health Belief Model (HBM), que recouvre la 'vulnérabilité perçue' ?", "o": ["Le sentiment d'être personnellement concerné ou menacé par une maladie", "Le coût financier des médicaments en pharmacie", "La vitesse de guérison après une intervention chirurgicale", "Le nombre d'hôpitaux disponibles dans la région"], "a": 0, "e": "La vulnérabilité perçue exprime la conscience d'être exposé au risque."}, {"id": "u3_q2", "lvl": 1, "type": "qcm", "p": "Selon Albert Bandura (Théorie sociale cognitive), qu'est-ce que l'apprentissage vicariant ?", "o": ["Un apprentissage réalisé par l'observation du comportement d'autrui et de ses conséquences", "Un apprentissage exclusivement fondé sur la mémorisation de textes de lois", "Une punition corporelle administrée à l'école", "Un entraînement sportif intensif en altitude"], "a": 0, "e": "L'apprentissage vicariant ou par procuration repose sur l'observation des autres."}, {"id": "u3_q3", "lvl": 2, "type": "vf", "p": "L'auto-efficacité désigne la conviction d'un individu en ses propres capacités à réussir un comportement.", "o": ["Vrai", "Faux"], "a": 0, "e": "Vrai. C'est un concept central de Bandura."}, {"id": "u3_q4", "lvl": 2, "type": "hole", "p": "Le déterminisme réciproque de Bandura fait interagir en permanence la cognition, le comportement et _____.", "o": ["l'environnement", "le salaire", "le climat", "le hasard"], "a": 0, "e": "Les trois sphères interagissent constamment selon Bandura."}, {"id": "u3_q5", "lvl": 3, "type": "cas", "p": "Un jeune homme arrête de fumer après avoir vu son influenceur préféré sur les réseaux sociaux triompher de son addiction. Quel mécanisme théorique cela illustre-t-il ?", "o": [], "a": 0, "e": "Cela illustre l'apprentissage vicariant (ou par procuration) de la Théorie sociale cognitive de Bandura, où l'observation d'un modèle gratifié stimule l'adoption du comportement.", "rubric": ["Citer la Théorie sociale cognitive de Bandura.", "Identifier l'apprentissage vicariant par observation d'un pair/modèle.", "Expliquer le renforcement par procuration."]}]}, {"id": 4, "n": 4, "title": "Modèles 3 & 4 : Action Raisonnée et Autodétermination", "sub": "Théorie de l'action raisonnée (Fishbein & Ajzen) et Autodétermination (Ryan & Deci)", "lessons": [{"t": "Intention, normes et besoins fondamentaux", "c": "• Théorie de l'action raisonnée (Fishbein & Ajzen, 2011) : L'intention comportementale est déterminée par l'attitude envers le comportement, les normes perçues et le contrôle comportemental perçu.\n• Théorie de l'autodétermination (Ryan & Deci, 2000) : La motivation durable repose sur la satisfaction de 3 besoins psychologiques : autonomie, compétence et lien relationnel."}], "qs": [{"id": "u4_q1", "lvl": 1, "type": "qcm", "p": "Dans la Théorie de l'action raisonnée, que signifient les 'normes perçues' ?", "o": ["Ce que l'individu pense que son entourage (famille, pairs) approuve ou désapprouve", "Les règles écrites du Code de la route", "La température idéale dans un bureau", "Le niveau de diplôme requis pour un poste"], "a": 0, "e": "Les normes perçues reflètent la pression sociale subjective ressentie par la personne."}, {"id": "u4_q2", "lvl": 1, "type": "qcm", "p": "Quels sont les trois besoins fondamentaux de la Théorie de l'autodétermination (Ryan & Deci) ?", "o": ["Autonomie, compétence et lien relationnel", "Vitesse, force et endurance", "Salaire, prime et sécurité d'emploi", "Lecture, écriture et calcul"], "a": 0, "e": "Ces trois besoins garantissent une motivation intrinsèque et durable."}, {"id": "u4_q3", "lvl": 2, "type": "vf", "p": "Dans la théorie d'Ajzen, une attitude favorable garantit à elle seule le passage immédiat à l'action sans tenir compte des obstacles.", "o": ["Vrai", "Faux"], "a": 1, "e": "Faux. L'intention ne suffit pas : il faut aussi la maîtrise du contrôle comportemental perçu et l'absence d'obstacles majeurs."}, {"id": "u4_q4", "lvl": 2, "type": "hole", "p": "Dans la théorie de l'action raisonnée, c'est l'_____ qui précède et prédit directement le comportement réel.", "o": ["intention", "fatigue", "sanction", "hasard"], "a": 0, "e": "L'intention comportementale est le prédicteur immédiat de l'action."}, {"id": "u4_q5", "lvl": 3, "type": "cas", "p": "Une patiente obèse déclare : 'Je veux maigrir (attitude positive), mais personne dans ma famille ne cuisine sainement (norme perçue) et je n'ai pas les moyens d'acheter bio (contrôle perçu)'. Analysez via la Théorie de l'action raisonnée.", "o": [], "a": 0, "e": "Bien que l'attitude soit favorable, l'intention est bloquée par des normes perçues défavorables et un faible contrôle comportemental perçu (obstacles financiers/environnementaux). L'action ne se produira pas.", "rubric": ["Citer la Théorie de l'action raisonnée (Fishbein et Ajzen).", "Analyser l'attitude, les normes perçues et le contrôle perçu.", "Conclure sur le blocage de l'intention."]}]}, {"id": 5, "n": 5, "title": "Modèles 5 & 6 : PMT et Modèle Transthéorique", "sub": "Protection Motivation Theory (Rogers) et Modèle transthéorique (Prochaska & DiClemente)", "lessons": [{"t": "Motivation à la protection et stades du changement", "c": "• Protection Motivation Theory (Rogers, 1983) : Évaluation de la menace (vulnérabilité + gravité) et évaluation de l'adaptation (efficacité de la réponse + auto-efficacité).\n• Modèle transthéorique (Prochaska & DiClemente, 1982) : Progression par stades (précontemplation, contemplation, préparation, action, maintien) avec possibilité de rechutes."}], "qs": [{"id": "u5_q1", "lvl": 1, "type": "qcm", "p": "Quelles sont les phases principales du Modèle transthéorique du changement (Prochaska & DiClemente) ?", "o": ["Précontemplation, contemplation, préparation, action, maintien", "Naissance, croissance, maturité, déclin", "Alarme, résistance, épuisement", "Analyse, planification, exécution, évaluation"], "a": 0, "e": "Ce modèle décrit le changement comme un processus dynamique par étapes."}, {"id": "u5_q2", "lvl": 1, "type": "qcm", "p": "Que combine la Protection Motivation Theory (Rogers, 1983) face à un message de peur ?", "o": ["L'évaluation de la menace et l'évaluation de l'adaptation", "Le taux de chômage et le PIB national", "La tension artérielle et le rythme cardiaque", "Le prix du tabac et les taxes fiscales"], "a": 0, "e": "L'individu pèse le danger d'une part et sa capacité à y faire face d'autre part."}, {"id": "u5_q3", "lvl": 2, "type": "vf", "p": "Dans le modèle transthéorique, une rechute est définitive et exclut toute reprise ultérieure du processus de changement.", "o": ["Vrai", "Faux"], "a": 1, "e": "Faux. Les rechutes sont fréquentes et font partie intégrante du parcours cyclique du changement."}]}];
+const esc = s => String(s==null?'':s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const shuffle = a => { const r=[...a]; for(let i=r.length-1;i>0;i--){ const j=Math.random()*(i+1)|0; [r[i],r[j]]=[r[j],r[i]]; } return r; };
+const $ = id => document.getElementById(id);
+const app = $('app');
+const KEY = 'revision-' + CFG.key;
+const TYPES = {qcm:"QCM", vf:"Vrai / Faux", hole:"Texte à trous", assoc:"Association", cas:"Cas pratique"};
+const unitById = id => UNITS.find(u => u.id === id);
+const totalQ = UNITS.reduce((n,u) => n + u.qs.length, 0);
+const blank = () => ({units:{}, elapsed:0, cur:null, exam:{best:null, hist:[]}});
+let S = blank();
+try { const v = JSON.parse(localStorage.getItem(KEY) || 'null'); if (v && typeof v === 'object') S = Object.assign(blank(), v); } catch(e) {}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch(e) {} };
+const stat = id => S.units[id] || (S.units[id] = {ans:0, ok:0, best:0, total:0, done:false});
+const PASS = 80;
+const quizUnits = UNITS.filter(u => u.qs.length);
+const pctOf = r => r ? (r.pct != null ? r.pct : (r.total ? Math.round(r.best / r.total * 100) : null)) : null;
+const passed = u => { const p = pctOf(S.units[u.id]); return p != null && p >= PASS; };
+const prevQuiz = u => { const i = UNITS.indexOf(u); for (let k = i-1; k >= 0; k--) if (UNITS[k].qs.length) return UNITS[k]; return null; };
+const unlocked = u => { const p = prevQuiz(u); return !p || (passed(p) && unlocked(p)); };
+const examOpen = () => { const last = quizUnits[quizUnits.length-1]; return !!last && passed(last) && unlocked(last); };
+let lastWrong = null;
+/* ---------- Code d'accès (site uniquement, si window.L3CODE existe) ---------- */
+const LC = window.L3CODE || null;
+const codeOk = () => { if (!LC) return true; try { return !!(JSON.parse(localStorage.getItem(LC.key) || "{}") || {})[CFG.key]; } catch(e) { return false; } };
+function lockView(){
+  setView('home', 'Cours protégé');
+  app.innerHTML = `<section class="intro"><h1>${esc(CFG.h1)}</h1><p class="lead">Ce cours est protégé. Entre son code pour l’ouvrir.</p>
+<div class="toolbar"><input class="code" id="codein" placeholder="Code du cours" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" enterkeyhint="go" aria-label="Code du cours"><button class="btn solid" data-act="code">Valider</button></div>
+<p class="codeerr" id="cerr" aria-live="polite"></p>${CFG.hub ? '<div class="toolbar"><a class="btn" href="./">Tous les cours</a></div>' : ''}</section>`;
+}
+async function codeSubmit(){
+  const i = $('codein'), er = $('cerr'); if (!i) return;
+  const v = String(i.value || '').toUpperCase().replace(/[^A-Z0-9]/g, ''); if (!v) { i.focus(); return; }
+  let ok = false;
+  try { const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(LC.salt + ':' + CFG.key + ':' + v)); ok = [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join('') === LC.h[CFG.key]; }
+  catch(err) { er.textContent = 'Vérification impossible ici : ouvre le site en ligne.'; return; }
+  if (ok) { let c = {}; try { c = JSON.parse(localStorage.getItem(LC.key) || '{}') || {}; } catch(x) {} c[CFG.key] = 1; try { localStorage.setItem(LC.key, JSON.stringify(c)); } catch(x) {} home(); }
+  else { er.textContent = 'Code incorrect.'; i.select(); }
+}
+document.addEventListener('keydown', ev => { if (ev.key === 'Enter' && ev.target && ev.target.id === 'codein') { ev.preventDefault(); codeSubmit(); } });
+
+/* ---------- Chrono ---------- */
+let tick = null;
+const p2 = n => String(n).padStart(2,'0');
+const hms = s => { s = Math.max(0, Math.floor(s)); return Math.floor(s/3600) + ':' + p2(Math.floor(s%3600/60)) + ':' + p2(s%60); };
+const ms = s => { s = Math.max(0, Math.floor(s)); return s >= 3600 ? hms(s) : p2(Math.floor(s/60)) + ':' + p2(s%60); };
+function drawClock(){
+  const c = $('clock'), f = $('fill'), sun = $('sun');
+  const span = CFG.countdown || CFG.goal;
+  if (CFG.countdown) {
+    const left = CFG.countdown - S.elapsed;
+    c.textContent = (left < 0 ? '+' : '') + hms(Math.abs(left));
+    c.classList.toggle('over', left < 0);
+  } else c.textContent = ms(S.elapsed);
+  const pct = Math.min(100, S.elapsed / span * 100) + '%';
+  f.style.width = pct; if (sun) sun.style.left = pct;
+}
+function startTimer(){
+  if (tick) return;
+  tick = setInterval(() => { S.elapsed++; drawClock(); if (S.elapsed % 5 === 0) save(); }, 1000);
+  const pz = $('pz'); pz.hidden = false; pz.textContent = 'Pause';
+}
+function stopTimer(){ clearInterval(tick); tick = null; save(); }
+$('pz').addEventListener('click', () => {
+  if (tick) { stopTimer(); $('pz').textContent = 'Reprendre'; } else startTimer();
+});
+document.addEventListener('visibilitychange', () => { if (document.hidden) save(); });
+
+function setView(v, hint){ document.body.dataset.view = v; $('hint').textContent = hint || ''; window.scrollTo(0,0); }
+
+/* ---------- Accueil ---------- */
+function home(){
+  if (!codeOk()) return lockView();
+  setView('home', 'Prêt pour la révision');
+  if (!S.exam) S.exam = {best:null, hist:[]};
+  const doneN = quizUnits.filter(passed).length;
+  let ans = 0, ok = 0; Object.values(S.units).forEach(r => { ans += r.ans||0; ok += r.ok||0; });
+  let h = `<section class="intro"><h1>${esc(CFG.h1)}</h1>
+<p class="lead">${UNITS.length} unités, ${totalQ} questions. Chaque réponse est corrigée et expliquée. 80 % au quiz d’une unité ouvre la suivante.${CFG.countdown ? ' Le chrono de 2 h 30 démarre au premier quiz.' : ''}</p>
+<div class="toolbar">${CFG.hub ? '<a class="btn" href="./">Tous les cours</a>' : ''}<button class="btn danger" data-act="reset">Tout remettre à zéro</button></div></section>`;
+  if (CFG.dash) h += `<div class="dash">
+<div class="dcard"><div class="dval">${doneN}/${quizUnits.length}</div><div class="dlbl">Unités validées</div></div>
+<div class="dcard"><div class="dval">${ans ? Math.round(ok/ans*100) + ' %' : '–'}</div><div class="dlbl">Bonnes réponses</div></div>
+<div class="dcard"><div class="dval">${ans}</div><div class="dlbl">Réponses données</div></div>
+<div class="dcard"><div class="dval">${ms(S.elapsed)}</div><div class="dlbl">Temps de révision</div></div></div>`;
+  if (S.cur) {
+    const cu = S.cur.uid != null ? unitById(S.cur.uid) : null;
+    const label = S.cur.exam ? 'Examen blanc' : S.cur.errExam ? 'Mes erreurs, examen blanc' : (S.cur.err ? 'Mes erreurs, unité ' + cu.n : 'Unité ' + cu.n + ' : ' + cu.title);
+    h += `<div class="card resume"><h2>Reprendre là où tu t’es arrêté</h2><p class="meta">${esc(label)}, question ${Math.min(S.cur.idx+1, S.cur.order.length)} sur ${S.cur.order.length}</p>
+<div class="sact"><button class="btn solid" data-act="resume">Reprendre</button><button class="btn" data-act="drop">Abandonner</button></div></div>`;
+  }
+  const now = UNITS.find(u => u.qs.length && unlocked(u) && !passed(u));
+  const groups = [];
+  UNITS.forEach(u => { const g = CFG.group ? u.course : 'Programme'; let x = groups.find(y => y.g === g); if (!x) groups.push(x = {g, us:[]}); x.us.push(u); });
+  groups.forEach(gr => {
+    h += `<div class="card"><h2>${esc(gr.g)}</h2><ol class="steps">`;
+    gr.us.forEach(u => {
+      const open = unlocked(u), ok = u.qs.length > 0 && passed(u), p = pctOf(S.units[u.id]);
+      const cls = (ok ? ' done' : '') + (open ? '' : ' locked') + (now === u ? ' now' : '');
+      const sub = `<span class="sub">${esc(u.sub)}</span>`;
+      let meta = u.qs.length ? u.qs.length + (u.qs.length > 1 ? ' questions' : ' question') : 'Fiche seule, pas de questions pour cette unité';
+      if (p != null) meta += `, meilleur ${p} %`;
+      let act = '';
+      if (open) {
+        if (u.lessons && u.lessons.length) act += `<button class="btn" data-act="lesson" data-id="${u.id}">Lire la fiche</button>`;
+        if (u.qs.length) act += `<button class="btn solid" data-act="quiz" data-id="${u.id}">${p != null ? 'Refaire le quiz' : 'Commencer le quiz'}</button>`;
+        act = `<div class="sact">${act}</div>`;
+      } else act = `<div class="meta">S’ouvre après 80 % au quiz de l’unité ${prevQuiz(u).n}.</div>`;
+      h += `<li class="step${cls}"><div class="num" aria-hidden="true">${ok ? '✓' : open ? u.n : '🔒'}</div><div class="sbody"><div class="stitle">${esc(u.title)}${CFG.subInline ? sub : ''}</div>${CFG.subInline ? '' : sub}<div class="meta">${meta}</div>${act}</div></li>`;
+    });
+    h += `</ol></div>`;
+  });
+  const eo = examOpen(), eb = S.exam.best, lastQ = quizUnits[quizUnits.length-1];
+  const nE = Math.min(CFG.examN, totalQ);
+  h += `<div class="card"><h2>Examen blanc</h2><ol class="steps"><li class="step${eb != null && eb >= PASS ? ' done' : ''}${eo ? '' : ' locked'}${eo && !now && !(eb >= PASS) ? ' now' : ''}"><div class="num" aria-hidden="true">${eb != null && eb >= PASS ? '✓' : eo ? UNITS.length + 1 : '🔒'}</div><div class="sbody"><div class="stitle">Examen blanc</div>
+<div class="meta">${nE} questions tirées au sort parmi les ${totalQ}. Nouveau tirage à chaque lancement.</div>${S.exam.hist.length ? `<div class="meta">Dernières notes : ${S.exam.hist.map(x => x + ' %').join(', ')}</div>` : ''}
+${eo ? `<div class="sact"><button class="btn solid" data-act="exam">Passer l’examen blanc</button></div>` : `<div class="meta">S’ouvre après 80 % au quiz de l’unité ${lastQ ? lastQ.n : ''}.</div>`}</div></li></ol></div>`;
+  app.innerHTML = h;
+}
+
+/* ---------- Fiche ---------- */
+function lesson(id){
+  const u = unitById(id); startTimer();
+  setView('lesson', 'Fiche : ' + u.title);
+  let h = `<div class="bar"><h1>${esc(u.title)}</h1><span class="meta">Unité ${u.n}</span></div>`;
+  h += u.lessons.map(l => `<div class="card"><h2>${esc(l.t)}</h2><div class="lc">${esc(l.c)}</div></div>`).join('');
+  h += `<div class="toolbar">` + (u.qs.length ? `<button class="btn solid big" data-act="quiz" data-id="${u.id}">Passer au quiz</button>` : `<button class="btn" data-act="home">Retour à l’accueil</button>`) + `</div>`;
+  app.innerHTML = h;
+}
+
+/* ---------- Quiz ---------- */
+function startQuiz(uid){
+  const u = unitById(uid);
+  S.cur = {uid, order: u.qs.map((_,i) => [uid,i]), idx:0, res:[]};
+  save(); startTimer(); renderQ();
+}
+function startExam(){
+  const pool = []; UNITS.forEach(u => u.qs.forEach((_,i) => pool.push([u.id,i])));
+  S.cur = {exam:true, order: shuffle(pool).slice(0, Math.min(CFG.examN, pool.length)), idx:0, res:[]};
+  save(); startTimer(); renderQ();
+}
+function current(){ const [uid,qi] = S.cur.order[S.cur.idx]; const u = unitById(uid); return {u, q:u.qs[qi], uid, qi}; }
+function renderQ(){
+  const cur = S.cur;
+  if (cur.idx >= cur.order.length) return end();
+  startTimer();
+  const {u, q} = current(); const type = q.type || 'qcm';
+  setView('quiz', cur.exam ? 'Examen blanc' : cur.errExam ? 'Mes erreurs, examen blanc' : (cur.err ? 'Mes erreurs : ' : '') + u.title);
+  let h = `<div class="bar"><h1>${cur.exam ? 'Examen blanc' : cur.errExam ? 'Mes erreurs' : (cur.err ? 'Mes erreurs, unité ' : 'Unité ') + u.n}</h1><span class="meta">Question ${cur.idx+1} / ${cur.order.length}</span></div>
+<div class="prog"><i style="width:${cur.idx / cur.order.length * 100}%"></i></div><div class="q">`;
+  if (q.type || cur.exam || cur.errExam) h += `<div class="qhead">${q.type ? `<span class="tag">${TYPES[type] || type}</span>` : ''}${q.lvl ? `<span class="tag">Niveau ${q.lvl}</span>` : ''}${cur.exam || cur.errExam ? `<span class="tag">Unité ${u.n}</span>` : ''}</div>`;
+  h += `<div class="qtxt">${esc(q.p)}</div></div>`;
+  if (type === 'cas') {
+    h += `<textarea class="input-open" id="open" placeholder="Rédige ta réponse ici, puis compare avec le corrigé."></textarea>
+<div class="toolbar" id="casbar"><button class="btn solid" data-act="reveal">Voir le corrigé</button></div>`;
+  } else {
+    const idxs = q.o.map((_,i) => i);
+    h += `<div class="opts">` + (type === 'vf' ? idxs : shuffle(idxs)).map(i => `<button class="opt" data-act="pick" data-i="${i}">${esc(q.o[i])}</button>`).join('') + `</div>`;
+  }
+  h += `<div class="fb" id="fb" aria-live="polite"></div>`;
+  app.innerHTML = h;
+}
+function record(ok, pick){
+  const {uid, qi} = current();
+  S.cur.res.push({uid, qi, ok, pick});
+  const r = stat(uid); r.ans++; if (ok) r.ok++;
+  S.cur.idx++; save();
+}
+function nextBtn(){ const last = S.cur.idx >= S.cur.order.length; return `<div class="toolbar next"><button class="btn solid" data-act="next">${last ? 'Voir mon résultat' : 'Question suivante'}</button></div>`; }
+function pick(i){
+  const {q} = current(); const ok = i === q.a;
+  app.querySelectorAll('.opt').forEach(b => { b.disabled = true; const k = +b.dataset.i; if (k === q.a) b.classList.add('ok'); else if (k === i) b.classList.add('ko'); });
+  record(ok, i);
+  $('fb').innerHTML = `<div class="verdict ${ok ? 'good' : 'bad'}">${ok ? 'Bonne réponse' : 'Mauvaise réponse'}</div><div class="expl">${esc(q.e)}</div>` + nextBtn();
+}
+function rubric(q){ return q.rubric && q.rubric.length ? `<div class="rubric"><strong>Points attendus</strong><ul>${q.rubric.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>` : ''; }
+function reveal(){
+  const {q} = current();
+  $('casbar').remove();
+  $('fb').innerHTML = `<div class="expl">${esc(q.e)}</div>${rubric(q)}
+<div class="toolbar next" id="selfbar"><button class="btn solid" data-act="self" data-ok="1">J’ai les points clés</button><button class="btn" data-act="self" data-ok="0">À retravailler</button></div>`;
+}
+function selfAssess(ok){
+  record(ok, null);
+  $('selfbar').outerHTML = `<div class="verdict ${ok ? 'good' : 'bad'}">${ok ? 'Validé' : 'À retravailler'}</div>` + nextBtn();
+}
+
+/* ---------- Résultat ---------- */
+function end(){
+  const cur = S.cur; const n = cur.res.length; const ok = cur.res.filter(r => r.ok).length;
+  const pct = n ? Math.round(ok/n*100) : 0;
+  const wrong = cur.res.filter(r => !r.ok);
+  lastWrong = wrong.length ? {uid: cur.uid, exam: !!(cur.exam || cur.errExam), order: wrong.map(r => [r.uid, r.qi])} : null;
+  let msg = '', nxBtn = '', retry = '';
+  if (cur.exam) {
+    if (!S.exam) S.exam = {best:null, hist:[]};
+    S.exam.hist = S.exam.hist.concat([pct]).slice(-5); if (S.exam.best == null || pct > S.exam.best) S.exam.best = pct;
+    msg = pct >= 90 ? 'Excellent : tout est acquis.' : pct >= PASS ? 'Réussi. Revois tes erreurs pour viser 100 %.' : 'Pas encore : revois les unités de tes erreurs, puis relance. Les questions seront différentes.';
+    retry = `<button class="btn" data-act="exam">Nouvel examen blanc</button>`;
+  } else if (cur.err) {
+    msg = pct === 100 ? 'Toutes tes erreurs sont corrigées.' : 'Il reste des erreurs : relis les explications ci-dessous.';
+    retry = cur.errExam ? `<button class="btn" data-act="exam">Nouvel examen blanc</button>` : `<button class="btn" data-act="quiz" data-id="${cur.uid}">Refaire le quiz complet</button>`;
+  } else {
+    const u = unitById(cur.uid), r = stat(cur.uid), prev = pctOf(r);
+    r.total = n; r.best = Math.max(r.best||0, ok); r.pct = prev == null ? pct : Math.max(prev, pct); r.done = r.pct >= PASS;
+    const nxU = UNITS[UNITS.indexOf(u) + 1];
+    msg = pct >= PASS ? (nxU ? `Réussi : l’unité ${nxU.n} est ouverte.` : 'Réussi : l’examen blanc est ouvert.') : `Il faut 80 % (${Math.ceil(n*.8)}/${n}). Révise tes erreurs, puis refais le quiz.`;
+    if (pct >= PASS) nxBtn = nxU ? `<button class="btn solid" data-act="${nxU.qs.length ? 'quiz' : 'lesson'}" data-id="${nxU.id}">Unité ${nxU.n}</button>` : `<button class="btn solid" data-act="exam">Examen blanc</button>`;
+    retry = `<button class="btn" data-act="quiz" data-id="${cur.uid}">Refaire le quiz</button>`;
+  }
+  S.cur = null; save();
+  setView('end', 'Résultat');
+  const errBtn = wrong.length ? `<button class="btn${pct >= PASS ? '' : ' solid'}" data-act="errs">Refaire mes ${wrong.length} erreur${wrong.length > 1 ? 's' : ''}</button>` : '';
+  let h = `<div class="end"><p class="score">${pct} %</p><p class="meta">${ok}/${n} bonnes réponses</p><h1>${msg}</h1>
+<div class="toolbar">${nxBtn}${errBtn}${retry}<button class="btn" data-act="home">Accueil</button></div></div>`;
+  if (wrong.length) {
+    h += `<div class="errs"><h2>Correction</h2>`;
+    wrong.forEach(r => {
+      const u = unitById(r.uid), q = u.qs[r.qi];
+      h += `<div class="corr"><div class="qtxt">${esc(q.p)}</div>` +
+        (r.pick === null ? `<div class="cbad">Marqué « à retravailler »</div>${rubric(q)}` :
+         `<div class="cbad">Ta réponse : ${esc(q.o[r.pick])}</div><div class="cgood">Bonne réponse : ${esc(q.o[q.a])}</div>`) +
+        `<div class="expl">${esc(q.e)}</div></div>`;
+    });
+    h += `</div>`;
+  }
+  app.innerHTML = h;
+}
+
+/* ---------- Actions ---------- */
+document.addEventListener('click', ev => {
+  const b = ev.target.closest('[data-act]'); if (!b) return;
+  const act = b.dataset.act, id = b.dataset.id !== undefined ? +b.dataset.id : null;
+  if (!codeOk()) { if (act === 'code') codeSubmit(); return; }
+  if (act === 'quiz') { const u = unitById(id); if (u && unlocked(u)) startQuiz(id); }
+  else if (act === 'lesson') { const u = unitById(id); if (u && unlocked(u)) lesson(id); }
+  else if (act === 'exam') { if (examOpen()) startExam(); }
+  else if (act === 'errs') { if (lastWrong) { S.cur = {uid: lastWrong.exam ? null : lastWrong.uid, err: true, errExam: lastWrong.exam, order: lastWrong.order, idx:0, res:[]}; save(); startTimer(); renderQ(); } }
+  else if (act === 'pick') pick(+b.dataset.i);
+  else if (act === 'reveal') reveal();
+  else if (act === 'self') selfAssess(b.dataset.ok === '1');
+  else if (act === 'next') renderQ();
+  else if (act === 'resume') renderQ();
+  else if (act === 'drop') { S.cur = null; save(); home(); }
+  else if (act === 'home') home();
+  else if (act === 'reset') {
+    if (!b.classList.contains('armed')) {
+      b.classList.add('armed'); b.textContent = 'Confirmer la remise à zéro';
+      setTimeout(() => { if (b.isConnected) { b.classList.remove('armed'); b.textContent = 'Tout remettre à zéro'; } }, 4000);
+      return;
+    }
+    stopTimer(); S = blank(); save(); $('pz').hidden = true; drawClock(); home();
+  }
+});
+$('homeBtn').addEventListener('click', home);
+drawClock(); home();
+})();
+
+</script>
+<script>if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(function(){});}</script>
+</body>
+</html>

@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mes révisions</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" href="icon-192.png">
+<meta name="theme-color" content="#0f5257">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@500;700&family=Open+Sans:wght@400;600;700&display=swap">
+<style>
+:root{--paper:#F4F7F6;--card:#FFFFFF;--ink:#17282C;--muted:#58696D;--line:#D3DDDA;--ok:#2B7A4B;--shams:#D96B27;
+--la:"Open Sans",system-ui,-apple-system,sans-serif;--ti:"Comfortaa",system-ui,sans-serif;color-scheme:light;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--paper:#0D1517;--card:#152225;--ink:#E3ECE9;--muted:#8BA0A3;--line:#26383C;--ok:#52C87E;--shams:#F28945;color-scheme:dark}}
+:root[data-theme="dark"]{--paper:#0D1517;--card:#152225;--ink:#E3ECE9;--muted:#8BA0A3;--line:#26383C;--ok:#52C87E;--shams:#F28945;color-scheme:dark}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 16px/1.55 var(--la)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--paper)}
+.wrap{max-width:720px;margin:0 auto;padding:32px 18px 56px}
+h1{font-family:var(--ti);font-size:clamp(26px,6vw,34px);line-height:1.2;margin:0 0 8px}
+.lead{color:var(--muted);margin:0 0 26px;max-width:34em}
+.list{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.course{--c:var(--c-l);display:flex;align-items:center;gap:16px;padding:16px 18px;background:var(--card);border:1px solid var(--line);border-left:6px solid var(--c);border-radius:16px;color:inherit;text-decoration:none}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .course{--c:var(--c-d)}}
+:root[data-theme="dark"] .course{--c:var(--c-d)}
+.course:focus-visible{outline:3px solid var(--shams);outline-offset:2px}
+.emo{flex:none;font-size:30px;line-height:1}
+.cb{flex:1;min-width:0}
+.ct{font-family:var(--ti);font-weight:700;font-size:17px;line-height:1.3}
+.cm{color:var(--muted);font-size:14px;margin:4px 0 8px}
+.bar{height:6px;border-radius:3px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--ok)}
+.go{flex:none;font-weight:700;color:var(--c);font-size:15px}
+.foot{margin-top:28px;color:var(--muted);font-size:13px}
+.lockc{display:block;padding:16px 18px;background:var(--card);border:1px solid var(--line);border-left:6px solid var(--c);border-radius:16px}
+.lockh{display:flex;align-items:center;gap:16px}
+.codeform{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.code{min-height:44px;padding:8px 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);font:600 16px/1.2 var(--la);letter-spacing:.14em;text-transform:uppercase;width:11em;max-width:100%}
+.code::placeholder{letter-spacing:normal;text-transform:none;font-weight:400;color:var(--muted)}
+.code:focus-visible{outline:3px solid var(--shams);outline-offset:2px}
+.vbtn{min-height:44px;padding:8px 18px;border-radius:999px;border:0;background:var(--c);color:#fff;font:700 15px var(--la);cursor:pointer}
+.cerr{color:#C0392B;font-size:14px;margin:8px 0 0}
+.cerr:empty{display:none}
+</style>
+</head>
+<body>
+<main class="wrap">
+<h1>Mes révisions</h1>
+<p class="lead">4 cours, chacun ouvert par son code. 80 % au quiz d’une unité ouvre la suivante. La progression est enregistrée sur cet appareil.</p>
+<ul class="list" id="list"></ul>
+<script>window.L3CODE={"salt": "ceeb72f2c0e4c386", "key": "revisions-l3-codes", "h": {"data": "60d71cf83ab18915efa4de3e2ae7c570e1eee935aef2269a27dab3c010d76560", "ergonomie": "8e975145ff1da5cea104585067a83e5be329495b0f2e1fd261300d48b21fa9f6", "grh": "2f77ca5c05507a10d4623f327a72a26967263e2965608e43a989ab40ac8697b0", "marketing-social": "d84cb2fee2420e1a316f024dfcd63983f065c6f1f1fea362d67cb5c78d8a4baf"}};</script>
+<p class="foot">Pour l’ouvrir comme une app : Partager, puis « Sur l’écran d’accueil ».</p>
+</main>
+<script>
+(function(){
+"use strict";
+const C=[{"k": "data", "f": "data.html", "key": "revision-data", "t": "Data Science & Données de Santé", "e": "📊", "n": 18, "c": "#1e3a8a", "cd": "#3b82f6"}, {"k": "ergonomie", "f": "ergonomie.html", "key": "revision-ergonomie", "t": "Les Bases de l'Ergonomie", "e": "🪑", "n": 5, "c": "#0f5257", "cd": "#3db2b8"}, {"k": "grh", "f": "grh.html", "key": "revision-grh", "t": "GRH & Management d'équipe", "e": "👥", "n": 4, "c": "#1E40AF", "cd": "#3B82F6"}, {"k": "marketing-social", "f": "marketing.html", "key": "revision-marketing-social", "t": "Marketing Social & Comportements de Santé", "e": "📣", "n": 5, "c": "#0f5257", "cd": "#3db2b8"}];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function done(key){
+  try{
+    const s=JSON.parse(localStorage.getItem(key)||'null'); if(!s||!s.units) return 0;
+    return Object.values(s.units).filter(r=>{const p=r.pct!=null?r.pct:(r.total?Math.round(r.best/r.total*100):0);return p>=80;}).length;
+  }catch(e){return 0;}
+}
+function draw(){
+  document.getElementById('list').innerHTML=C.map(c=>{
+    const d=Math.min(done(c.key),c.n);
+    if(!codeOk(c.k)) return `<li><div class="course lockc" style="--c-l:${c.c};--c-d:${c.cd}"><div class="lockh"><span class="emo" aria-hidden="true">${c.e}</span><span class="cb"><span class="ct">${esc(c.t)}</span><span class="cm" style="display:block">🔑 Code nécessaire</span></span></div><div class="codeform"><input class="code" data-codein="${c.k}" placeholder="Code du cours" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" enterkeyhint="go" aria-label="Code : ${esc(c.t)}"><button class="vbtn" data-code="${c.k}">Valider</button></div><p class="cerr" id="cerr-${c.k}" aria-live="polite"></p></div></li>`;
+    return `<li><a class="course" href="${c.f}" style="--c-l:${c.c};--c-d:${c.cd}"><span class="emo" aria-hidden="true">${c.e}</span><span class="cb"><span class="ct">${esc(c.t)}</span><span class="cm" style="display:block">${d}/${c.n} unités validées</span><span class="bar"><i style="width:${d/c.n*100}%"></i></span></span><span class="go">Ouvrir</span></a></li>`;
+  }).join('');
+}
+const LC=window.L3CODE;
+function codeOk(k){try{return !!(JSON.parse(localStorage.getItem(LC.key)||'{}')||{})[k];}catch(e){return false;}}
+async function tryCode(k){
+  const i=document.querySelector(`[data-codein="${k}"]`),er=document.getElementById('cerr-'+k);if(!i)return;
+  const v=String(i.value||'').toUpperCase().replace(/[^A-Z0-9]/g,'');if(!v){i.focus();return;}
+  let ok=false;
+  try{const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(LC.salt+':'+k+':'+v));ok=[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')===LC.h[k];}
+  catch(e){er.textContent='Vérification impossible ici : ouvre le site en ligne.';return;}
+  if(ok){let c={};try{c=JSON.parse(localStorage.getItem(LC.key)||'{}')||{};}catch(x){}c[k]=1;try{localStorage.setItem(LC.key,JSON.stringify(c));}catch(x){}draw();}
+  else{er.textContent='Code incorrect.';i.select();}
+}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-code]');if(b)tryCode(b.dataset.code);});
+document.addEventListener('keydown',e=>{const i=e.target.closest&&e.target.closest('[data-codein]');if(i&&e.key==='Enter'){e.preventDefault();tryCode(i.dataset.codein);}});
+draw();
+window.addEventListener('pageshow',draw);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)draw();});
+})();
+</script>
+<script>if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(function(){});}</script>
+</body>
+</html>

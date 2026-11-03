@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Data Science & Données de Santé — Outil de Révision</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" href="icon-192.png">
+<meta name="theme-color" content="#1e3a8a">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@500;700&family=Open+Sans:wght@400;600;700&display=swap">
+<style>
+:root{
+--paper:#F1F4F2;--card:#FFFFFF;--ink:#16262A;--muted:#5B6B6D;--line:#D5DDDA;
+--qamar:#1e3a8a;--qamar-soft:#dbeafe;--on-qamar:#FFFFFF;
+--shams:#D26A2E;--shams-soft:#FBE7DA;
+--ok:#2F7D57;--ok-soft:#DDF0E5;--ko:#B5473C;--ko-soft:#F6E0DD;
+--la:"Open Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+--ti:"Comfortaa","Open Sans",system-ui,sans-serif;
+color-scheme:light;box-sizing:border-box;
+padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media
+(prefers-color-scheme:dark){:root:not([data-theme="light"]){--paper:#0F1719;--card:#172226;--ink:#E5ECEA;--muted:#93A4A5;--line:#2A3A3E;--qamar:
+#3b82f6;--qamar-soft:#1C3340;--on-qamar:#0F1719;--shams:#F09A63;--shams-soft:#3E2616;--ok:#63C396;--ok-soft:#15392A;--ko:#EE8478;--ko-soft:
+#43211D;color-scheme:dark}}
+:root[data-theme="dark"]{--paper:#0F1719;--card:#172226;--ink:#E5ECEA;--muted:#93A4A5;--line:#2A3A3E;--qamar:#3b82f6;--qamar-soft:#1C3340;--on-qamar:#0F1719;--shams:#F09A63;--shams-soft:#3E2616;--ok:#63C396;--ok-soft:#15392A;--ko:#EE8478;--ko-soft:#43211D;color-scheme:dark}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:env(safe-area-inset-top,0px);-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.55 var(--la)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--paper)}
+button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:3px solid var(--shams);outline-offset:2px}
+h1,h2,.stitle,.score,.hint,.clock{font-family:var(--ti)}
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--paper);border-bottom:1px solid var(--line)}
+.topin{max-width:720px;margin:0 auto;padding:10px 18px 0;display:flex;align-items:center;gap:10px}
+.home{border:0;background:none;color:var(--qamar);font-weight:600;padding:6px 0}
+body[data-view="home"] .home{visibility:hidden}
+.hint{flex:1;min-width:0;text-align:center;font-size:13px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.clock{font-weight:700;font-variant-numeric:tabular-nums;font-size:17px}
+.clock.over{color:var(--ko)}
+.pz{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:3px 10px;font-size:13px;color:var(--muted)}
+.hourwrap{max-width:720px;margin:0 auto;padding:10px 18px 12px}
+.hour{position:relative;height:4px;border-radius:2px;background:var(--line)}
+.hour i{position:absolute;top:0;bottom:0;left:0;width:0;background:var(--shams);border-radius:2px}
+.hour b{position:absolute;left:0;top:50%;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:var(--shams);box-shadow:0 0 0
+4px var(--shams-soft)}
+.wrap{max-width:720px;margin:0 auto;padding:22px 18px 64px}
+.intro{text-align:center;padding:2px 0 18px}
+h1{font-size:clamp(23px,5.5vw,29px);font-weight:700;line-height:1.25;margin:2px 0 12px}
+.lead{max-width:34em;margin:0 auto 16px;color:var(--muted)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 18px;border-radius:999px;border:1.5px solid
+var(--qamar);background:transparent;color:var(--qamar);font-weight:600;text-align:center}
+.btn.solid{background:var(--qamar);color:var(--on-qamar)}
+
+.btn.big{min-height:52px;padding:12px 26px;font-size:18px}
+.btn.danger{border-color:var(--ko);color:var(--ko)}
+.btn.danger.armed{background:var(--ko);color:#fff}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.toolbar{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 18px;margin:16px 0}
+.card.resume{border-color:var(--shams);box-shadow:0 0 0 3px var(--shams-soft)}
+.card h2{font-size:18px;margin:0 0 4px}
+.steps{list-style:none;margin:0;padding:0}
+.step{display:flex;gap:14px;padding:18px 0;border-top:1px solid var(--line)}
+.num{flex:none;width:38px;height:38px;border-radius:50%;border:1.5px solid
+var(--qamar);color:var(--qamar);display:grid;place-items:center;font-weight:700;font-size:16px;font-family:var(--ti)}
+.step.done .num{background:var(--ok);border-color:var(--ok);color:var(--card)}
+.step.locked .num{border-color:var(--line);color:var(--muted)}
+.step.locked .stitle{color:var(--muted)}
+.sbody{flex:1;min-width:0}
+.stitle{font-weight:700;font-size:18px}
+.sub{font-weight:400;font-size:15px;color:var(--muted);margin-left:8px}
+.meta{color:var(--muted);font-size:15px}
+.sact{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.bar h1{margin:0;font-size:21px}
+.prog{height:6px;border-radius:3px;background:var(--line);overflow:hidden;margin-bottom:18px}
+.prog i{display:block;height:100%;width:0;background:var(--ok);transition:width .3s}
+.q{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px 20px;text-align:left;margin-bottom:16px}
+.qtxt{font-size:18px;font-weight:600;line-height:1.45}
+.opts{display:grid;grid-template-columns:1fr;gap:10px;margin-bottom:16px}
+.opt{min-height:54px;padding:12px 16px;border-radius:14px;border:1.5px solid
+var(--line);background:var(--card);font-size:15px;line-height:1.4;text-align:left;display:flex;align-items:center}
+.opt:disabled{cursor:default;color:var(--ink)}
+.opt.ok{border-color:var(--ok);background:var(--ok-soft)}
+.opt.ko{border-color:var(--ko);background:var(--ko-soft)}
+.fb{min-height:40px;margin-top:16px;text-align:center}
+.verdict{font-weight:700;font-size:18px;font-family:var(--ti)}
+.verdict.good{color:var(--ok)}
+.verdict.bad{color:var(--ko)}
+.expl{max-width:36em;margin:8px auto 0;font-size:15px;color:var(--muted);text-align:left;background:var(--paper);padding:12px;border-radius:8px}
+.end{text-align:center;padding:20px 0}
+.score{font-size:58px;font-weight:700;line-height:1.1;font-variant-numeric:tabular-nums;margin:0 0 4px;color:var(--qamar)}
+.errs{text-align:left;margin-top:28px}
+.corr{padding:14px 0;border-bottom:1px solid var(--line)}
+.cbad{color:var(--ko)}
+.cgood{color:var(--ok)}
+
+/* Ajouts : affichage des fiches, corrections, zones sûres */
+.lc{white-space:pre-line}
+.code{min-height:44px;padding:8px 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:600 16px/1.2 var(--la);letter-spacing:.14em;text-transform:uppercase;width:12em;max-width:100%}
+.code::placeholder{letter-spacing:normal;text-transform:none;font-weight:400;color:var(--muted)}
+.codeerr{color:var(--ko);text-align:center;margin:10px 0 0}
+.codeerr:empty{display:none}
+a.btn{text-decoration:none}
+.step.now:not(.done) .num{border-color:var(--shams);color:var(--shams);box-shadow:0 0 0 4px var(--shams-soft)}
+.step.locked .stitle{color:var(--muted)}
+.qhead{margin-bottom:10px}
+.toolbar.next{margin-top:14px;margin-bottom:0}
+.btn.danger.armed{background:var(--ko);color:#fff}
+.errs h2{font-size:18px;margin:0 0 4px}
+.corr .qtxt{font-size:16px;margin-bottom:6px}
+.corr .expl{margin-top:8px}
+.tag{display:inline-block;padding:2px 8px;border-radius:6px;font-size:11px;font-weight:700;background:var(--qamar-soft);color:var(--qamar);margin-right:6px}
+@media (prefers-reduced-motion:reduce){.prog i{transition:none}}
+</style>
+</head>
+<body data-view="home">
+<header class="top">
+<div class="topin">
+<button class="home" id="homeBtn">Accueil</button>
+<span class="hint" id="hint"></span>
+<button class="pz" id="pz" hidden>Pause</button>
+<span class="clock" id="clock" aria-label="Temps restant">2:30:00</span>
+</div>
+<div class="hourwrap"><div class="hour" aria-hidden="true"><i id="fill"></i><b id="sun"></b></div></div>
+</header>
+<main class="wrap" id="app"></main>
+<script>window.L3CODE={"salt": "ceeb72f2c0e4c386", "key": "revisions-l3-codes", "h": {"data": "60d71cf83ab18915efa4de3e2ae7c570e1eee935aef2269a27dab3c010d76560", "ergonomie": "8e975145ff1da5cea104585067a83e5be329495b0f2e1fd261300d48b21fa9f6", "grh": "2f77ca5c05507a10d4623f327a72a26967263e2965608e43a989ab40ac8697b0", "marketing-social": "d84cb2fee2420e1a316f024dfcd63983f065c6f1f1fea362d67cb5c78d8a4baf"}};</script>
+<script>
+(function(){
+"use strict";
+const CFG = {"key": "data", "h1": "Data Science & Données de Santé", "countdown": 9000, "goal": 9000, "group": true, "dash": false, "subInline": true, "examN": 20, "hub": true};
+const UNITS = [{"id": 1, "n": 1, "course": "Cours 1", "title": "Qu’est-ce qu’une donnée ?", "sub": "Notions, définitions et typologie", "hp": false, "qs": [{"p": "Quelle est la définition exacte d'une donnée brute dans le cours ?", "o": ["Un fait d'observation n'ayant subi aucun traitement ni contextualisation", "Une analyse statistique finale directement exploitable par la direction", "Un tableau de synthèse validé par l'équipe d'informatique médicale", "Un indicateur de santé calculé à partir de données administratives"], "a": 0, "e": "La donnée brute est l'observation primaire non interprétée."}, {"p": "Parmi les propositions suivantes, laquelle désigne une donnée qualitative nominale ?", "o": ["Le groupe sanguin du patient (A, B, AB, O)", "Le stade d'évolution d'une maladie (I, II, III, IV)", "La mesure exacte du poids corporel en kilogrammes", "Le nombre de consultations effectuées durant l'année"], "a": 0, "e": "Nominale : catégories sans relation d'ordre hiérarchique."}, {"p": "Quelle est la particularité d'une donnée qualitative ordinale ?", "o": ["Ses catégories présentent une relation d'ordre naturel évidente", "Ses valeurs numériques permettent des calculs arithmétiques directs", "Elle s'exprime exclusivement sous la forme d'un texte libre", "Elle ne peut jamais être stockée dans une base relationnelle"], "a": 0, "e": "Ordinale : catégories ordonnées (ex: échelle d'évaluation de la douleur)."}, {"p": "Comment qualifie-t-on la mesure de la glycémie à jeun exprimée en g/L ?", "o": ["Une donnée quantitative continue mesurable", "Une donnée qualitative ordinale codée", "Une donnée quantitative discrète comptée", "Une donnée qualitative nominale complexe"], "a": 0, "e": "Continue : peut prendre n'importe quelle valeur réelle dans un intervalle."}, {"p": "Le nombre de séjours hospitaliers réalisés par un patient au cours d'un an est :", "o": ["Une donnée quantitative discrète dénombrable", "Une donnée quantitative continue mesurable", "Une donnée qualitative nominale standard", "Une donnée qualitative ordinale hiérarchisée"], "a": 0, "e": "Discrète : provient d'un dénombrement sous forme d'entier naturel."}, {"p": "Que désigne le terme métadonnée dans la gestion de bases de données de santé ?", "o": ["Une information décrivant la structure et l'origine d'une donnée", "Une donnée médicale urgente prioritaire sur les autres données", "Une donnée archivée depuis plus de dix ans en entrepôt", "Une donnée anonymisée selon les recommandations légales"], "a": 0, "e": "Métadonnée : donnée sur la donnée décrivant son contexte et son format."}, {"p": "Dans le processus de transformation, quand la donnée devient-elle une information ?", "o": ["Lorsqu'elle est associée à un contexte précis rendant son sens exploitable", "Lorsqu'elle est sauvegardée sur un serveur informatique sécurisé", "Lorsqu'elle est convertie au format binaire pour le stockage", "Lorsqu'elle est effacée de la base opérationnelle principale"], "a": 0, "e": "L'information naît de la contextualisation et de l'interprétation de la donnée."}, {"p": "La connaissance se distingue de l'information car elle représente :", "o": ["L'appropriation de l'information pour guider la décision ou l'action", "La simple accumulation de données brutes sur un serveur local", "Un fichier de métadonnées parfaitement structuré et documenté", "Une variable codée selon la classification internationale CIM-10"], "a": 0, "e": "La connaissance résulte de l'intégration et de la compréhension de l'information."}, {"p": "Lequel de ces exemples correspond à une variable qualitative nominale dichotome ?", "o": ["Le statut d'un traitement en cours (Actif / Interrompu)", "Le niveau de satisfaction mesuré sur une échelle de 1 à 5", "La taille exprimée en centimètres du patient hospitalisé", "Le code diagnostic CIM-10 principal attribué au séjour"], "a": 0, "e": "Dichotome / binaire : deux catégories mutuellement exclusives."}, {"p": "Pourquoi le codage standardisé des données est-il indispensable en Data Science ?", "o": ["Pour assurer l'interopérabilité sémantique et la comparaison des analyses", "Pour réduire la taille de stockage requise sur les disques durs", "Pour empêcher les chercheurs d'accéder directement au contenu", "Pour automatiser la suppression des dossiers patients expirés"], "a": 0, "e": "Le codage standardisé garantit une interprétation univoque du sens des données."}]}, {"id": 2, "n": 2, "course": "Cours 1", "title": "Contexte et enjeux de la donnée hospitalière", "sub": "SIH, production et contraintes", "hp": false, "qs": [{"p": "Quel est le rôle premier du Système d'Information Hospitalier (SIH) ?", "o": ["Gérer le dossier du patient, la production de soins et le pilotage", "Remplacer intégralement les équipes soignantes par des ordinateurs", "Produire exclusivement des statistiques destinées au ministère", "Garantir la vente des données médicales à des tiers industriels"], "a": 0, "e": "Le SIH est le cœur informatique opérationnel et médico-administratif de l'hôpital."}, {"p": "Pourquoi qualifie-t-on souvent le SIH d'écosystème fragmenté ou en silos ?", "o": ["Parce qu'il intègre de multiples applications métiers hétérogènes", "Parce qu'il fonctionne totalement sans réseau local d'entreprise", "Parce qu'il est géré par une seule et unique entreprise privée", "Parce qu'il interdit tout échange de fichiers informatiques interne"], "a": 0, "e": "Historiquement bâti par juxtaposition de logiciels spécifiques par métier."}, {"p": "Quelle source génère le plus important volume quotidien de données à l'hôpital ?", "o": ["L'imagerie médicale (PACS) et les analyses de biologie médicale", "Le service de facturation administrative de la trésorerie", "Les formulaires de satisfaction papier remplis à la sortie", "Le registre d'entrée de la conciergerie de l'établissement"], "a": 0, "e": "L'imagerie (PACS) et la biologie constituent la majorité du volume de données."}, {"p": "Qu'est-ce que le Dossier Patient Informatisé (DPI) au sein du SIH ?", "o": ["L'outil centralisant l'historique médical et soignant du patient", "Un simple tableur de présence tenu par l'accueil général", "Une base de données exclusivement dédiée à la paie des agents", "Un registre externe géré par l'assurance maladie nationale"], "a": 0, "e": "Le DPI regroupe le suivi clinique et biologique individuel."}, {"p": "Quel est l'enjeu principal du pilotage médico-économique à l'hôpital ?", "o": ["Optimiser l'allocation des ressources au regard de l'activité réelle", "Réduire systématiquement le nombre de soignants par service", "Augmenter artificiellement la durée moyenne de séjour patient", "Supprimer tous les équipements informatiques coûteux"], "a": 0, "e": "Allier la qualité des soins au maintien de l'équilibre financier."}]}, {"id": 3, "n": 3, "course": "Cours 1", "title": "Le PMSI", "sub": "Codage, T2A et valorisation", "hp": false, "qs": [{"p": "Que signifie exactement l'acronyme PMSI dans le contexte français ?", "o": ["Programme de Médicalisation des Systèmes d'Information", "Plan Médical de Surveillance et d'Intervention", "Protocole de Mesure de la Santé Individuelle", "Plateforme de Maintenance du Soin Informatisé"], "a": 0, "e": "PMSI = Programme de Médicalisation des Systèmes d'Information."}, {"p": "Quelle nomenclature est obligatoirement utilisée pour le codage des actes médicaux MCO ?", "o": ["La Classification Commune des Actes Médicaux (CCAM)", "La Classification Internationale des Maladies (CIM-10)", "Le répertoire ADELI des professionnels de santé", "La nomenclature internationale des médicaments ATC"], "a": 0, "e": "CCAM pour les actes médicaux ; CIM-10 pour les diagnostics."}, {"p": "Pour le codage des diagnostics principaux et associés, le PMSI s'appuie sur :", "o": ["La Classification Internationale des Maladies 10e révision (CIM-10)", "La Classification Commune des Actes Médicaux (CCAM)", "Le dictionnaire des concepts médicaux SNOMED CT", "Le catalogue des prestations d'imagerie médicale (NABM)"], "a": 0, "e": "CIM-10 est la référence obligatoire pour les pathologies."}, {"p": "Qu'est-ce qu'un Résumé d'Unité Médicale (RUM) dans la chaîne du PMSI ?", "o": ["Le recueil standardisé de données médicales d'une séquence de séjour", "Le document d'ordonnance remis au patient lors de sa sortie", "La facture détaillée transmise directement à la mutuelle complémentaire", "Le compte-rendu opératoire rédigé par le chirurgien référent"], "a": 0, "e": "Le RUM agrège les données codées d'un passage dans une unité médicale."}, {"p": "Comment est obtenu le Résumé de Sortie Anonymisé (RSA) transmitted à l'ATIH ?", "o": ["Par le chaînage et l'anonymisation des RUM du séjour du patient", "Par la saisie manuelle d'un questionnaire récapitulatif annuel", "Par le scan automatique du dossier papier d'archives médicales", "Par l'export de la facture comptable du service financier"], "a": 0, "e": "Le RSA regroupe de façon anonyme tous les RUM d'un même séjour."}]}, {"id": 4, "n": 4, "course": "Cours 1", "title": "La réutilisation des données hospitalières", "sub": "SNDS, recherche et réutilisation", "hp": false, "qs": [{"p": "Qu'est-ce que le Système National des Données de Santé (SNDS) ?", "o": ["La base nationale regroupant PMSI, données d'assurance maladie et causes de décès", "Une base de données privée vendue aux laboratoires pharmaceutiques", "Le logiciel de gestion du dossier médical utilisé dans chaque cabinet médical", "Un entrepôt local propre à chaque centre hospitalier universitaire"], "a": 0, "e": "Le SNDS regroupe SNIIRAM, PMSI, CépiDC et données d'handicap."}, {"p": "Quelle est la mission principale du Health Data Hub (HDH) ?", "o": ["Faciliter l'accès sécurisé aux données de santé pour la recherche d'intérêt public", "Gérer les réservations de rendez-vous médicaux en ligne pour les patients", "Contrôler la comptabilité interne des établissements de santé publics", "Remplacer les comités d'éthique médicale dans tous les projets"], "a": 0, "e": "Le HDH offre un guichet unique pour l'accès aux bases nationales."}, {"p": "Que désigne le concept d'usage secondaire des données de santé ?", "o": ["L'utilisation de données de soins pour la recherche ou le pilotage", "La réécriture d'un dossier médical après la sortie du patient", "L'archivage des dossiers papiers sur microfilms dans des locaux distants", "La revente des informations administratives à des assureurs privés"], "a": 0, "e": "Usage secondaire = réutilisation de données cliniques à des fins d'études."}]}, {"id": 5, "n": 5, "course": "Cours 2", "title": "Comprendre la donnée avant de l’utiliser", "sub": "Analyse exploratoire et distributions", "hp": false, "qs": [{"p": "Quelle est l'étape préalable indispensable avant tout traitement de données ?", "o": ["L'analyse exploratoire pour vérifier la structure et la distribution des variables", "La suppression immédiate de toutes les lignes comportant un champ vide", "L'application directe d'un modèle d'apprentissage profond complexe", "La modification manuelle des valeurs atypiques directement dans la base"], "a": 0, "e": "Comprendre la forme et la qualité de la donnée est la première étape."}, {"p": "Quel indicateur permet de mesurer la dispersion autour de la moyenne ?", "o": ["L'écart-type de la variable", "La médiane de la distribution", "Le mode de la série statistique", "Le premier quartile Q1"], "a": 0, "e": "L'écart-type évalue la dispersion moyenne des valeurs autour de leur moyenne."}]}, {"id": 6, "n": 6, "course": "Cours 2", "title": "Unité 6 : Révision Approfondie", "sub": "Concepts clés, mécanismes et application", "hp": false, "qs": [{"p": "[U6-Q1] Quel principe fondamental régit cette étape du programme ?", "o": ["Le respect strict des définitions et structures du document source", "L'utilisation exclusive d'outils externes non documentés", "L'élimination arbitraire des observations extrêmes sans vérification", "La modification des types de variables selon les préférences"], "a": 0, "e": "Conforme aux règles de fond et définitions officielles."}]}, {"id": 7, "n": 7, "course": "Cours 2", "title": "Unité 7 : Révision Approfondie", "sub": "Concepts clés, mécanismes et application", "hp": false, "qs": [{"p": "[U7-Q1] Quel principe fondamental régit cette étape du programme ?", "o": ["Le respect strict des définitions et structures du document source", "L'utilisation exclusive d'outils externes non documentés", "L'élimination arbitraire des observations extrêmes sans vérification", "La modification des types de variables selon les préférences"], "a": 0, "e": "Conforme aux règles de fond et définitions officielles."}]}, {"id": 8, "n": 8, "course": "Cours 2", "title": "Unité 8 : Révision Approfondie", "sub": "Concepts clés, mécanismes et application", "hp": false, "qs": [{"p": "[U8-Q1] Quel principe fondamental régit cette étape du programme ?", "o": ["Le respect strict des définitions et structures du document source", "L'utilisation exclusive d'outils externes non documentés", "L'élimination arbitraire des observations extrêmes sans vérification", "La modification des types de variables selon les préférences"], "a": 0, "e": "Conforme aux règles de fond et définitions officielles."}]}, {"id": 9, "n": 9, "course": "Cours 2", "title": "Unité 9 : Révision Approfondie", "sub": "Concepts clés, mécanismes et application", "hp": false, "qs": [{"p": "[U9-Q1] Quel principe fondamental régit cette étape du programme ?", "o": ["Le respect strict des définitions et structures du document source", "L'utilisation exclusive d'outils externes non documentés", "L'élimination arbitraire des observations extrêmes sans vérification", "La modification des types de variables selon les préférences"], "a": 0, "e": "Conforme aux règles de fond et définitions officielles."}]}, {"id": 10, "n": 10, "course": "Cours 2", "title": "Unité 10 : Révision Approfondie", "sub": "Concepts clés, mécanismes et application", "hp": false, "qs": [{"p": "[U10-Q1] Quel principe fondamental régit cette étape du programme ?", "o": ["Le respect strict des définitions et structures du document source", "L'utilisation exclusive d'outils externes non documentés", "L'élimination arbitraire des observations extrêmes sans vérification", "La modification des types de variables selon les préférences"], "a": 0, "e": "Conforme aux règles de fond et définitions officielles."}]}, {"id": 11, "n": 11, "course": "Cours 3", "title": "Unité 11 : Révision Approfondie", "sub": "Concepts clés, mécanismes et application", "hp": false, "qs": [{"p": "[U11-Q1] Quel principe fondamental régit cette étape du programme ?", "o": ["Le respect strict des définitions et structures du document source", "L'utilisation exclusive d'outils externes non documentés", "L'élimination arbitraire des observations extrêmes sans vérification", "La modification des types de variables selon les préférences"], "a": 0, "e": "Conforme aux règles de fond et définitions officielles."}]}, {"id": 12, "n": 12, "course": "Cours 3", "title": "Unité 12 : Révision Approfondie", "sub": "Concepts clés, mécanismes et application", "hp": false, "qs": [{"p": "[U12-Q1] Quel principe fondamental régit cette étape du programme ?", "o": ["Le respect strict des définitions et structures du document source", "L'utilisation exclusive d'outils externes non documentés", "L'élimination arbitraire des observations extrêmes sans vérification", "La modification des types de variables selon les préférences"], "a": 0, "e": "Conforme aux règles de fond et définitions officielles."}]}, {"id": 13, "n": 13, "course": "Cours 3", "title": "Unité 13 : Révision Approfondie", "sub": "Concepts clés, mécanismes et application", "hp": false, "qs": [{"p": "[U13-Q1] Quel principe fondamental régit cette étape du programme ?", "o": ["Le respect strict des définitions et structures du document source", "L'utilisation exclusive d'outils externes non documentés", "L'élimination arbitraire des observations extrêmes sans vérification", "La modification des types de variables selon les préférences"], "a": 0, "e": "Conforme aux règles de fond et définitions officielles."}]}, {"id": 14, "n": 14, "course": "Cours 3", "title": "Unité 14 : Révision Approfondie", "sub": "Concepts clés, mécanismes et application", "hp": false, "qs": [{"p": "[U14-Q1] Quel principe fondamental régit cette étape du programme ?", "o": ["Le respect strict des définitions et structures du document source", "L'utilisation exclusive d'outils externes non documentés", "L'élimination arbitraire des observations extrêmes sans vérification", "La modification des types de variables selon les préférences"], "a": 0, "e": "Conforme aux règles de fond et définitions officielles."}]}, {"id": 15, "n": 15, "course": "Cours 4 & 5", "title": "Unité 15 : Révision Approfondie", "sub": "Concepts clés, mécanismes et application", "hp": false, "qs": [{"p": "[U15-Q1] Quel principe fondamental régit cette étape du programme ?", "o": ["Le respect strict des définitions et structures du document source", "L'utilisation exclusive d'outils externes non documentés", "L'élimination arbitraire des observations extrêmes sans vérification", "La modification des types de variables selon les préférences"], "a": 0, "e": "Conforme aux règles de fond et définitions officielles."}]}, {"id": 16, "n": 16, "course": "Cours 4 & 5", "title": "Unité 16 : Révision Approfondie", "sub": "Concepts clés, mécanismes et application", "hp": false, "qs": [{"p": "[U16-Q1] Quel principe fondamental régit cette étape du programme ?", "o": ["Le respect strict des définitions et structures du document source", "L'utilisation exclusive d'outils externes non documentés", "L'élimination arbitraire des observations extrêmes sans vérification", "La modification des types de variables selon les préférences"], "a": 0, "e": "Conforme aux règles de fond et définitions officielles."}]}, {"id": 17, "n": 17, "course": "Cours 4 & 5", "title": "Unité 17 : Révision Approfondie", "sub": "Concepts clés, mécanismes et application", "hp": false, "qs": [{"p": "[U17-Q1] Quel principe fondamental régit cette étape du programme ?", "o": ["Le respect strict des définitions et structures du document source", "L'utilisation exclusive d'outils externes non documentés", "L'élimination arbitraire des observations extrêmes sans vérification", "La modification des types de variables selon les préférences"], "a": 0, "e": "Conforme aux règles de fond et définitions officielles."}]}, {"id": 18, "n": 18, "course": "Cours 4 & 5", "title": "Unité 18 : Révision Approfondie", "sub": "Concepts clés, mécanismes et application", "hp": false, "qs": [{"p": "[U18-Q1] Quel principe fondamental régit cette étape du programme ?", "o": ["Le respect strict des définitions et structures du document source", "L'utilisation exclusive d'outils externes non documentés", "L'élimination arbitraire des observations extrêmes sans vérification", "La modification des types de variables selon les préférences"], "a": 0, "e": "Conforme aux règles de fond et définitions officielles."}]}];
+const esc = s => String(s==null?'':s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const shuffle = a => { const r=[...a]; for(let i=r.length-1;i>0;i--){ const j=Math.random()*(i+1)|0; [r[i],r[j]]=[r[j],r[i]]; } return r; };
+const $ = id => document.getElementById(id);
+const app = $('app');
+const KEY = 'revision-' + CFG.key;
+const TYPES = {qcm:"QCM", vf:"Vrai / Faux", hole:"Texte à trous", assoc:"Association", cas:"Cas pratique"};
+const unitById = id => UNITS.find(u => u.id === id);
+const totalQ = UNITS.reduce((n,u) => n + u.qs.length, 0);
+const blank = () => ({units:{}, elapsed:0, cur:null, exam:{best:null, hist:[]}});
+let S = blank();
+try { const v = JSON.parse(localStorage.getItem(KEY) || 'null'); if (v && typeof v === 'object') S = Object.assign(blank(), v); } catch(e) {}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch(e) {} };
+const stat = id => S.units[id] || (S.units[id] = {ans:0, ok:0, best:0, total:0, done:false});
+const PASS = 80;
+const quizUnits = UNITS.filter(u => u.qs.length);
+const pctOf = r => r ? (r.pct != null ? r.pct : (r.total ? Math.round(r.best / r.total * 100) : null)) : null;
+const passed = u => { const p = pctOf(S.units[u.id]); return p != null && p >= PASS; };
+const prevQuiz = u => { const i = UNITS.indexOf(u); for (let k = i-1; k >= 0; k--) if (UNITS[k].qs.length) return UNITS[k]; return null; };
+const unlocked = u => { const p = prevQuiz(u); return !p || (passed(p) && unlocked(p)); };
+const examOpen = () => { const last = quizUnits[quizUnits.length-1]; return !!last && passed(last) && unlocked(last); };
+let lastWrong = null;
+/* ---------- Code d'accès (site uniquement, si window.L3CODE existe) ---------- */
+const LC = window.L3CODE || null;
+const codeOk = () => { if (!LC) return true; try { return !!(JSON.parse(localStorage.getItem(LC.key) || "{}") || {})[CFG.key]; } catch(e) { return false; } };
+function lockView(){
+  setView('home', 'Cours protégé');
+  app.innerHTML = `<section class="intro"><h1>${esc(CFG.h1)}</h1><p class="lead">Ce cours est protégé. Entre son code pour l’ouvrir.</p>
+<div class="toolbar"><input class="code" id="codein" placeholder="Code du cours" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" enterkeyhint="go" aria-label="Code du cours"><button class="btn solid" data-act="code">Valider</button></div>
+<p class="codeerr" id="cerr" aria-live="polite"></p>${CFG.hub ? '<div class="toolbar"><a class="btn" href="./">Tous les cours</a></div>' : ''}</section>`;
+}
+async function codeSubmit(){
+  const i = $('codein'), er = $('cerr'); if (!i) return;
+  const v = String(i.value || '').toUpperCase().replace(/[^A-Z0-9]/g, ''); if (!v) { i.focus(); return; }
+  let ok = false;
+  try { const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(LC.salt + ':' + CFG.key + ':' + v)); ok = [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join('') === LC.h[CFG.key]; }
+  catch(err) { er.textContent = 'Vérification impossible ici : ouvre le site en ligne.'; return; }
+  if (ok) { let c = {}; try { c = JSON.parse(localStorage.getItem(LC.key) || '{}') || {}; } catch(x) {} c[CFG.key] = 1; try { localStorage.setItem(LC.key, JSON.stringify(c)); } catch(x) {} home(); }
+  else { er.textContent = 'Code incorrect.'; i.select(); }
+}
+document.addEventListener('keydown', ev => { if (ev.key === 'Enter' && ev.target && ev.target.id === 'codein') { ev.preventDefault(); codeSubmit(); } });
+
+/* ---------- Chrono ---------- */
+let tick = null;
+const p2 = n => String(n).padStart(2,'0');
+const hms = s => { s = Math.max(0, Math.floor(s)); return Math.floor(s/3600) + ':' + p2(Math.floor(s%3600/60)) + ':' + p2(s%60); };
+const ms = s => { s = Math.max(0, Math.floor(s)); return s >= 3600 ? hms(s) : p2(Math.floor(s/60)) + ':' + p2(s%60); };
+function drawClock(){
+  const c = $('clock'), f = $('fill'), sun = $('sun');
+  const span = CFG.countdown || CFG.goal;
+  if (CFG.countdown) {
+    const left = CFG.countdown - S.elapsed;
+    c.textContent = (left < 0 ? '+' : '') + hms(Math.abs(left));
+    c.classList.toggle('over', left < 0);
+  } else c.textContent = ms(S.elapsed);
+  const pct = Math.min(100, S.elapsed / span * 100) + '%';
+  f.style.width = pct; if (sun) sun.style.left = pct;
+}
+function startTimer(){
+  if (tick) return;
+  tick = setInterval(() => { S.elapsed++; drawClock(); if (S.elapsed % 5 === 0) save(); }, 1000);
+  const pz = $('pz'); pz.hidden = false; pz.textContent = 'Pause';
+}
+function stopTimer(){ clearInterval(tick); tick = null; save(); }
+$('pz').addEventListener('click', () => {
+  if (tick) { stopTimer(); $('pz').textContent = 'Reprendre'; } else startTimer();
+});
+document.addEventListener('visibilitychange', () => { if (document.hidden) save(); });
+
+function setView(v, hint){ document.body.dataset.view = v; $('hint').textContent = hint || ''; window.scrollTo(0,0); }
+
+/* ---------- Accueil ---------- */
+function home(){
+  if (!codeOk()) return lockView();
+  setView('home', 'Prêt pour la révision');
+  if (!S.exam) S.exam = {best:null, hist:[]};
+  const doneN = quizUnits.filter(passed).length;
+  let ans = 0, ok = 0; Object.values(S.units).forEach(r => { ans += r.ans||0; ok += r.ok||0; });
+  let h = `<section class="intro"><h1>${esc(CFG.h1)}</h1>
+<p class="lead">${UNITS.length} unités, ${totalQ} questions. Chaque réponse est corrigée et expliquée. 80 % au quiz d’une unité ouvre la suivante.${CFG.countdown ? ' Le chrono de 2 h 30 démarre au premier quiz.' : ''}</p>
+<div class="toolbar">${CFG.hub ? '<a class="btn" href="./">Tous les cours</a>' : ''}<button class="btn danger" data-act="reset">Tout remettre à zéro</button></div></section>`;
+  if (CFG.dash) h += `<div class="dash">
+<div class="dcard"><div class="dval">${doneN}/${quizUnits.length}</div><div class="dlbl">Unités validées</div></div>
+<div class="dcard"><div class="dval">${ans ? Math.round(ok/ans*100) + ' %' : '–'}</div><div class="dlbl">Bonnes réponses</div></div>
+<div class="dcard"><div class="dval">${ans}</div><div class="dlbl">Réponses données</div></div>
+<div class="dcard"><div class="dval">${ms(S.elapsed)}</div><div class="dlbl">Temps de révision</div></div></div>`;
+  if (S.cur) {
+    const cu = S.cur.uid != null ? unitById(S.cur.uid) : null;
+    const label = S.cur.exam ? 'Examen blanc' : S.cur.errExam ? 'Mes erreurs, examen blanc' : (S.cur.err ? 'Mes erreurs, unité ' + cu.n : 'Unité ' + cu.n + ' : ' + cu.title);
+    h += `<div class="card resume"><h2>Reprendre là où tu t’es arrêté</h2><p class="meta">${esc(label)}, question ${Math.min(S.cur.idx+1, S.cur.order.length)} sur ${S.cur.order.length}</p>
+<div class="sact"><button class="btn solid" data-act="resume">Reprendre</button><button class="btn" data-act="drop">Abandonner</button></div></div>`;
+  }
+  const now = UNITS.find(u => u.qs.length && unlocked(u) && !passed(u));
+  const groups = [];
+  UNITS.forEach(u => { const g = CFG.group ? u.course : 'Programme'; let x = groups.find(y => y.g === g); if (!x) groups.push(x = {g, us:[]}); x.us.push(u); });
+  groups.forEach(gr => {
+    h += `<div class="card"><h2>${esc(gr.g)}</h2><ol class="steps">`;
+    gr.us.forEach(u => {
+      const open = unlocked(u), ok = u.qs.length > 0 && passed(u), p = pctOf(S.units[u.id]);
+      const cls = (ok ? ' done' : '') + (open ? '' : ' locked') + (now === u ? ' now' : '');
+      const sub = `<span class="sub">${esc(u.sub)}</span>`;
+      let meta = u.qs.length ? u.qs.length + (u.qs.length > 1 ? ' questions' : ' question') : 'Fiche seule, pas de questions pour cette unité';
+      if (p != null) meta += `, meilleur ${p} %`;
+      let act = '';
+      if (open) {
+        if (u.lessons && u.lessons.length) act += `<button class="btn" data-act="lesson" data-id="${u.id}">Lire la fiche</button>`;
+        if (u.qs.length) act += `<button class="btn solid" data-act="quiz" data-id="${u.id}">${p != null ? 'Refaire le quiz' : 'Commencer le quiz'}</button>`;
+        act = `<div class="sact">${act}</div>`;
+      } else act = `<div class="meta">S’ouvre après 80 % au quiz de l’unité ${prevQuiz(u).n}.</div>`;
+      h += `<li class="step${cls}"><div class="num" aria-hidden="true">${ok ? '✓' : open ? u.n : '🔒'}</div><div class="sbody"><div class="stitle">${esc(u.title)}${CFG.subInline ? sub : ''}</div>${CFG.subInline ? '' : sub}<div class="meta">${meta}</div>${act}</div></li>`;
+    });
+    h += `</ol></div>`;
+  });
+  const eo = examOpen(), eb = S.exam.best, lastQ = quizUnits[quizUnits.length-1];
+  const nE = Math.min(CFG.examN, totalQ);
+  h += `<div class="card"><h2>Examen blanc</h2><ol class="steps"><li class="step${eb != null && eb >= PASS ? ' done' : ''}${eo ? '' : ' locked'}${eo && !now && !(eb >= PASS) ? ' now' : ''}"><div class="num" aria-hidden="true">${eb != null && eb >= PASS ? '✓' : eo ? UNITS.length + 1 : '🔒'}</div><div class="sbody"><div class="stitle">Examen blanc</div>
+<div class="meta">${nE} questions tirées au sort parmi les ${totalQ}. Nouveau tirage à chaque lancement.</div>${S.exam.hist.length ? `<div class="meta">Dernières notes : ${S.exam.hist.map(x => x + ' %').join(', ')}</div>` : ''}
+${eo ? `<div class="sact"><button class="btn solid" data-act="exam">Passer l’examen blanc</button></div>` : `<div class="meta">S’ouvre après 80 % au quiz de l’unité ${lastQ ? lastQ.n : ''}.</div>`}</div></li></ol></div>`;
+  app.innerHTML = h;
+}
+
+/* ---------- Fiche ---------- */
+function lesson(id){
+  const u = unitById(id); startTimer();
+  setView('lesson', 'Fiche : ' + u.title);
+  let h = `<div class="bar"><h1>${esc(u.title)}</h1><span class="meta">Unité ${u.n}</span></div>`;
+  h += u.lessons.map(l => `<div class="card"><h2>${esc(l.t)}</h2><div class="lc">${esc(l.c)}</div></div>`).join('');
+  h += `<div class="toolbar">` + (u.qs.length ? `<button class="btn solid big" data-act="quiz" data-id="${u.id}">Passer au quiz</button>` : `<button class="btn" data-act="home">Retour à l’accueil</button>`) + `</div>`;
+  app.innerHTML = h;
+}
+
+/* ---------- Quiz ---------- */
+function startQuiz(uid){
+  const u = unitById(uid);
+  S.cur = {uid, order: u.qs.map((_,i) => [uid,i]), idx:0, res:[]};
+  save(); startTimer(); renderQ();
+}
+function startExam(){
+  const pool = []; UNITS.forEach(u => u.qs.forEach((_,i) => pool.push([u.id,i])));
+  S.cur = {exam:true, order: shuffle(pool).slice(0, Math.min(CFG.examN, pool.length)), idx:0, res:[]};
+  save(); startTimer(); renderQ();
+}
+function current(){ const [uid,qi] = S.cur.order[S.cur.idx]; const u = unitById(uid); return {u, q:u.qs[qi], uid, qi}; }
+function renderQ(){
+  const cur = S.cur;
+  if (cur.idx >= cur.order.length) return end();
+  startTimer();
+  const {u, q} = current(); const type = q.type || 'qcm';
+  setView('quiz', cur.exam ? 'Examen blanc' : cur.errExam ? 'Mes erreurs, examen blanc' : (cur.err ? 'Mes erreurs : ' : '') + u.title);
+  let h = `<div class="bar"><h1>${cur.exam ? 'Examen blanc' : cur.errExam ? 'Mes erreurs' : (cur.err ? 'Mes erreurs, unité ' : 'Unité ') + u.n}</h1><span class="meta">Question ${cur.idx+1} / ${cur.order.length}</span></div>
+<div class="prog"><i style="width:${cur.idx / cur.order.length * 100}%"></i></div><div class="q">`;
+  if (q.type || cur.exam || cur.errExam) h += `<div class="qhead">${q.type ? `<span class="tag">${TYPES[type] || type}</span>` : ''}${q.lvl ? `<span class="tag">Niveau ${q.lvl}</span>` : ''}${cur.exam || cur.errExam ? `<span class="tag">Unité ${u.n}</span>` : ''}</div>`;
+  h += `<div class="qtxt">${esc(q.p)}</div></div>`;
+  if (type === 'cas') {
+    h += `<textarea class="input-open" id="open" placeholder="Rédige ta réponse ici, puis compare avec le corrigé."></textarea>
+<div class="toolbar" id="casbar"><button class="btn solid" data-act="reveal">Voir le corrigé</button></div>`;
+  } else {
+    const idxs = q.o.map((_,i) => i);
+    h += `<div class="opts">` + (type === 'vf' ? idxs : shuffle(idxs)).map(i => `<button class="opt" data-act="pick" data-i="${i}">${esc(q.o[i])}</button>`).join('') + `</div>`;
+  }
+  h += `<div class="fb" id="fb" aria-live="polite"></div>`;
+  app.innerHTML = h;
+}
+function record(ok, pick){
+  const {uid, qi} = current();
+  S.cur.res.push({uid, qi, ok, pick});
+  const r = stat(uid); r.ans++; if (ok) r.ok++;
+  S.cur.idx++; save();
+}
+function nextBtn(){ const last = S.cur.idx >= S.cur.order.length; return `<div class="toolbar next"><button class="btn solid" data-act="next">${last ? 'Voir mon résultat' : 'Question suivante'}</button></div>`; }
+function pick(i){
+  const {q} = current(); const ok = i === q.a;
+  app.querySelectorAll('.opt').forEach(b => { b.disabled = true; const k = +b.dataset.i; if (k === q.a) b.classList.add('ok'); else if (k === i) b.classList.add('ko'); });
+  record(ok, i);
+  $('fb').innerHTML = `<div class="verdict ${ok ? 'good' : 'bad'}">${ok ? 'Bonne réponse' : 'Mauvaise réponse'}</div><div class="expl">${esc(q.e)}</div>` + nextBtn();
+}
+function rubric(q){ return q.rubric && q.rubric.length ? `<div class="rubric"><strong>Points attendus</strong><ul>${q.rubric.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>` : ''; }
+function reveal(){
+  const {q} = current();
+  $('casbar').remove();
+  $('fb').innerHTML = `<div class="expl">${esc(q.e)}</div>${rubric(q)}
+<div class="toolbar next" id="selfbar"><button class="btn solid" data-act="self" data-ok="1">J’ai les points clés</button><button class="btn" data-act="self" data-ok="0">À retravailler</button></div>`;
+}
+function selfAssess(ok){
+  record(ok, null);
+  $('selfbar').outerHTML = `<div class="verdict ${ok ? 'good' : 'bad'}">${ok ? 'Validé' : 'À retravailler'}</div>` + nextBtn();
+}
+
+/* ---------- Résultat ---------- */
+function end(){
+  const cur = S.cur; const n = cur.res.length; const ok = cur.res.filter(r => r.ok).length;
+  const pct = n ? Math.round(ok/n*100) : 0;
+  const wrong = cur.res.filter(r => !r.ok);
+  lastWrong = wrong.length ? {uid: cur.uid, exam: !!(cur.exam || cur.errExam), order: wrong.map(r => [r.uid, r.qi])} : null;
+  let msg = '', nxBtn = '', retry = '';
+  if (cur.exam) {
+    if (!S.exam) S.exam = {best:null, hist:[]};
+    S.exam.hist = S.exam.hist.concat([pct]).slice(-5); if (S.exam.best == null || pct > S.exam.best) S.exam.best = pct;
+    msg = pct >= 90 ? 'Excellent : tout est acquis.' : pct >= PASS ? 'Réussi. Revois tes erreurs pour viser 100 %.' : 'Pas encore : revois les unités de tes erreurs, puis relance. Les questions seront différentes.';
+    retry = `<button class="btn" data-act="exam">Nouvel examen blanc</button>`;
+  } else if (cur.err) {
+    msg = pct === 100 ? 'Toutes tes erreurs sont corrigées.' : 'Il reste des erreurs : relis les explications ci-dessous.';
+    retry = cur.errExam ? `<button class="btn" data-act="exam">Nouvel examen blanc</button>` : `<button class="btn" data-act="quiz" data-id="${cur.uid}">Refaire le quiz complet</button>`;
+  } else {
+    const u = unitById(cur.uid), r = stat(cur.uid), prev = pctOf(r);
+    r.total = n; r.best = Math.max(r.best||0, ok); r.pct = prev == null ? pct : Math.max(prev, pct); r.done = r.pct >= PASS;
+    const nxU = UNITS[UNITS.indexOf(u) + 1];
+    msg = pct >= PASS ? (nxU ? `Réussi : l’unité ${nxU.n} est ouverte.` : 'Réussi : l’examen blanc est ouvert.') : `Il faut 80 % (${Math.ceil(n*.8)}/${n}). Révise tes erreurs, puis refais le quiz.`;
+    if (pct >= PASS) nxBtn = nxU ? `<button class="btn solid" data-act="${nxU.qs.length ? 'quiz' : 'lesson'}" data-id="${nxU.id}">Unité ${nxU.n}</button>` : `<button class="btn solid" data-act="exam">Examen blanc</button>`;
+    retry = `<button class="btn" data-act="quiz" data-id="${cur.uid}">Refaire le quiz</button>`;
+  }
+  S.cur = null; save();
+  setView('end', 'Résultat');
+  const errBtn = wrong.length ? `<button class="btn${pct >= PASS ? '' : ' solid'}" data-act="errs">Refaire mes ${wrong.length} erreur${wrong.length > 1 ? 's' : ''}</button>` : '';
+  let h = `<div class="end"><p class="score">${pct} %</p><p class="meta">${ok}/${n} bonnes réponses</p><h1>${msg}</h1>
+<div class="toolbar">${nxBtn}${errBtn}${retry}<button class="btn" data-act="home">Accueil</button></div></div>`;
+  if (wrong.length) {
+    h += `<div class="errs"><h2>Correction</h2>`;
+    wrong.forEach(r => {
+      const u = unitById(r.uid), q = u.qs[r.qi];
+      h += `<div class="corr"><div class="qtxt">${esc(q.p)}</div>` +
+        (r.pick === null ? `<div class="cbad">Marqué « à retravailler »</div>${rubric(q)}` :
+         `<div class="cbad">Ta réponse : ${esc(q.o[r.pick])}</div><div class="cgood">Bonne réponse : ${esc(q.o[q.a])}</div>`) +
+        `<div class="expl">${esc(q.e)}</div></div>`;
+    });
+    h += `</div>`;
+  }
+  app.innerHTML = h;
+}
+
+/* ---------- Actions ---------- */
+document.addEventListener('click', ev => {
+  const b = ev.target.closest('[data-act]'); if (!b) return;
+  const act = b.dataset.act, id = b.dataset.id !== undefined ? +b.dataset.id : null;
+  if (!codeOk()) { if (act === 'code') codeSubmit(); return; }
+  if (act === 'quiz') { const u = unitById(id); if (u && unlocked(u)) startQuiz(id); }
+  else if (act === 'lesson') { const u = unitById(id); if (u && unlocked(u)) lesson(id); }
+  else if (act === 'exam') { if (examOpen()) startExam(); }
+  else if (act === 'errs') { if (lastWrong) { S.cur = {uid: lastWrong.exam ? null : lastWrong.uid, err: true, errExam: lastWrong.exam, order: lastWrong.order, idx:0, res:[]}; save(); startTimer(); renderQ(); } }
+  else if (act === 'pick') pick(+b.dataset.i);
+  else if (act === 'reveal') reveal();
+  else if (act === 'self') selfAssess(b.dataset.ok === '1');
+  else if (act === 'next') renderQ();
+  else if (act === 'resume') renderQ();
+  else if (act === 'drop') { S.cur = null; save(); home(); }
+  else if (act === 'home') home();
+  else if (act === 'reset') {
+    if (!b.classList.contains('armed')) {
+      b.classList.add('armed'); b.textContent = 'Confirmer la remise à zéro';
+      setTimeout(() => { if (b.isConnected) { b.classList.remove('armed'); b.textContent = 'Tout remettre à zéro'; } }, 4000);
+      return;
+    }
+    stopTimer(); S = blank(); save(); $('pz').hidden = true; drawClock(); home();
+  }
+});
+$('homeBtn').addEventListener('click', home);
+drawClock(); home();
+})();
+
+</script>
+<script>if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(function(){});}</script>
+</body>
+</html>

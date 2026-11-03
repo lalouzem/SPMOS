@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Révision — GRH & Management d'équipe (M. Mananga - L3 SSS)</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" href="icon-192.png">
+<meta name="theme-color" content="#1E40AF">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@500;700&family=Open+Sans:wght@400;600;700&display=swap">
+<style>
+:root{
+--paper:#F5F7FA;--card:#FFFFFF;--ink:#1E293B;--muted:#64748B;--line:#E2E8F0;
+--qamar:#1E40AF;--qamar-soft:#EFF6FF;--on-qamar:#FFFFFF;
+--shams:#D97706;--shams-soft:#FEF3C7;
+--ok:#15803D;--ok-soft:#DCFCE7;--ko:#B91C1C;--ko-soft:#FEE2E2;
+--la:"Open Sans",system-ui,-apple-system,sans-serif;
+--ti:"Comfortaa",system-ui,sans-serif;
+color-scheme:light;box-sizing:border-box;
+}
+@media
+(prefers-color-scheme:dark){:root:not([data-theme="light"]){--paper:#0F172A;--card:#1E293B;--ink:#F1F5F9;--muted:#94A3B8;--line:#334155;--qamar:#3B82F6;--qamar-soft:#1E3A8A;--on-qamar:#FFFFFF;--shams:#F59E0B;--shams-soft:#451A03;--ok:#22C55E;--ok-soft:#14532D;--ko:#EF4444;--ko-soft:#7F1D1D;color-scheme:dark}}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 16px/1.55 var(--la)}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;-webkit-tap-highlight-color:transparent}
+.top{position:sticky;top:0;z-index:10;background:var(--paper);border-bottom:1px solid var(--line)}
+.topin{max-width:800px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:12px}
+.home{border:0;background:none;color:var(--qamar);font-weight:700;padding:6px 0}
+body[data-view="home"] .home{visibility:hidden}
+.hint{flex:1;text-align:center;font-size:13px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.clock{font-weight:700;font-size:16px;font-family:var(--ti)}
+.pz{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:3px 10px;font-size:12px}
+.hourwrap{max-width:800px;margin:0 auto;padding:0 16px 8px}
+.hour{position:relative;height:4px;border-radius:2px;background:var(--line)}
+.hour i{position:absolute;top:0;bottom:0;left:0;width:0;background:var(--shams);border-radius:2px}
+.wrap{max-width:800px;margin:0 auto;padding:18px 16px 60px}
+.intro{text-align:center;padding:10px 0 20px}
+h1{font-family:var(--ti);font-size:clamp(22px,5vw,28px);margin:4px 0 10px;line-height:1.25;color:var(--qamar)}
+.lead{max-width:38em;margin:0 auto 16px;color:var(--muted);font-size:15px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:8px 16px;border-radius:999px;border:1.5px solid
+var(--qamar);background:transparent;color:var(--qamar);font-weight:600;text-decoration:none}
+.btn.solid{background:var(--qamar);color:var(--on-qamar)}
+.btn.big{min-height:50px;padding:10px 24px;font-size:17px}
+.btn.danger{border-color:var(--ko);color:var(--ko)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.toolbar{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:20px}
+.dash{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-bottom:20px}
+.dcard{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;text-align:center}
+.dval{font-size:24px;font-weight:700;font-family:var(--ti);color:var(--qamar)}
+.dlbl{font-size:12px;color:var(--muted)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin:16px 0}
+.card.resume{border-color:var(--shams);box-shadow:0 0 0 3px var(--shams-soft)}
+.card h2{font-family:var(--ti);font-size:18px;margin:0 0 10px;color:var(--ink)}
+.steps{list-style:none;margin:0;padding:0}
+.step{display:flex;gap:12px;padding:16px 0;border-top:1px solid var(--line)}
+.num{flex:none;width:36px;height:36px;border-radius:50%;border:1.5px solid
+var(--qamar);color:var(--qamar);display:grid;place-items:center;font-weight:700;font-size:15px;font-family:var(--ti)}
+.step.done .num{background:var(--ok);border-color:var(--ok);color:#fff}
+.step.locked .num{border-color:var(--line);color:var(--muted)}
+.sbody{flex:1;min-width:0}
+.stitle{font-weight:700;font-size:17px;font-family:var(--ti)}
+.sub{font-weight:400;font-size:14px;color:var(--muted);display:block;margin-top:2px}
+.meta{color:var(--muted);font-size:13px;margin-top:4px}
+.sact{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.bar h1{margin:0;font-size:20px}
+.prog{height:6px;border-radius:3px;background:var(--line);overflow:hidden;margin-bottom:16px}
+.prog i{display:block;height:100%;width:0;background:var(--ok);transition:width .3s}
+
+.q{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:14px}
+.qtxt{font-size:17px;font-weight:600;line-height:1.45;margin-bottom:12px}
+.opts{display:grid;grid-template-columns:1fr;gap:8px;margin-bottom:14px}
+.opt{min-height:48px;padding:10px 14px;border-radius:12px;border:1.5px solid
+var(--line);background:var(--card);font-size:15px;line-height:1.4;text-align:left;display:flex;align-items:center}
+.opt:disabled{cursor:default;color:var(--ink)}
+.opt.ok{border-color:var(--ok);background:var(--ok-soft)}
+.opt.ko{border-color:var(--ko);background:var(--ko-soft)}
+.fb{margin-top:14px;text-align:left}
+.verdict{font-weight:700;font-size:17px;font-family:var(--ti);margin-bottom:6px}
+.verdict.good{color:var(--ok)}
+.verdict.bad{color:var(--ko)}
+.expl{font-size:14px;color:var(--ink);background:var(--paper);padding:12px;border-radius:10px;border-left:4px solid var(--qamar)}
+.end{text-align:center;padding:10px 0}
+.score{font-size:52px;font-weight:700;line-height:1;font-family:var(--ti);color:var(--qamar);margin-bottom:6px}
+.errs{text-align:left;margin-top:24px}
+.corr{padding:12px 0;border-bottom:1px solid var(--line)}
+.cbad{color:var(--ko);font-size:14px}
+.cgood{color:var(--ok);font-size:14px}
+.tag{display:inline-block;padding:2px
+8px;border-radius:6px;font-size:11px;font-weight:700;background:var(--qamar-soft);color:var(--qamar);margin-right:6px}
+textarea.input-open{width:100%;min-height:120px;padding:12px;border-radius:10px;border:1.5px solid
+var(--line);background:var(--card);resize:vertical;margin-bottom:10px}
+.rubric{background:var(--qamar-soft);border-radius:10px;padding:12px;margin-top:10px;font-size:14px}
+.rubric ul{margin:6px 0 0;padding-left:18px}
+
+/* Ajouts : affichage des fiches, corrections, zones sûres */
+.lc{white-space:pre-line}
+.code{min-height:44px;padding:8px 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:600 16px/1.2 var(--la);letter-spacing:.14em;text-transform:uppercase;width:12em;max-width:100%}
+.code::placeholder{letter-spacing:normal;text-transform:none;font-weight:400;color:var(--muted)}
+.codeerr{color:var(--ko);text-align:center;margin:10px 0 0}
+.codeerr:empty{display:none}
+a.btn{text-decoration:none}
+.step.now:not(.done) .num{border-color:var(--shams);color:var(--shams);box-shadow:0 0 0 4px var(--shams-soft)}
+.step.locked .stitle{color:var(--muted)}
+.qhead{margin-bottom:10px}
+.toolbar.next{margin-top:14px;margin-bottom:0}
+.btn.danger.armed{background:var(--ko);color:#fff}
+.errs h2{font-size:18px;margin:0 0 4px}
+.corr .qtxt{font-size:16px;margin-bottom:6px}
+.corr .expl{margin-top:8px}
+.tag{display:inline-block;padding:2px 8px;border-radius:6px;font-size:11px;font-weight:700;background:var(--qamar-soft);color:var(--qamar);margin-right:6px}
+@media (prefers-reduced-motion:reduce){.prog i{transition:none}}
+
+:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px);-webkit-text-size-adjust:100%}
+.top{top:env(safe-area-inset-top,0px)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--paper)}
+:root[data-theme="dark"]{--paper:#0F172A;--card:#1E293B;--ink:#F1F5F9;--muted:#94A3B8;--line:#334155;--qamar:#3B82F6;--qamar-soft:#1E3A8A;--on-qamar:#FFFFFF;--shams:#F59E0B;--shams-soft:#451A03;--ok:#22C55E;--ok-soft:#14532D;--ko:#EF4444;--ko-soft:#7F1D1D;color-scheme:dark}
+</style>
+</head>
+<body data-view="home">
+<header class="top">
+<div class="topin">
+<button class="home" id="homeBtn">← Accueil</button>
+<span class="hint" id="hint">Prêt pour la révision</span>
+<button class="pz" id="pz" hidden>Pause</button>
+<span class="clock" id="clock">00:00</span>
+</div>
+<div class="hourwrap"><div class="hour"><i id="fill"></i></div></div>
+</header>
+<main class="wrap" id="app"></main>
+<script>window.L3CODE={"salt": "ceeb72f2c0e4c386", "key": "revisions-l3-codes", "h": {"data": "60d71cf83ab18915efa4de3e2ae7c570e1eee935aef2269a27dab3c010d76560", "ergonomie": "8e975145ff1da5cea104585067a83e5be329495b0f2e1fd261300d48b21fa9f6", "grh": "2f77ca5c05507a10d4623f327a72a26967263e2965608e43a989ab40ac8697b0", "marketing-social": "d84cb2fee2420e1a316f024dfcd63983f065c6f1f1fea362d67cb5c78d8a4baf"}};</script>
+<script>
+(function(){
+"use strict";
+const CFG = {"key": "grh", "h1": "GRH & Management d'équipe", "countdown": 0, "goal": 3600, "group": false, "dash": true, "subInline": false, "examN": 20, "hub": true};
+const UNITS = [{"id": 1, "n": 1, "title": "Recrutement et libertés individuelles", "sub": "Information préalable, lien direct avec l'emploi, rôle du CSE et de la CNIL", "lessons": [{"t": "Principes directeurs du recrutement", "c": "• Respect des libertés individuelles et de la vie privée (art. L. 1221-6 du Code du travail).\n• Obligation de LIEN DIRECT avec l'emploi proposé et d'appréciation des compétences professionnelles.\n• Transparence et information préalable des candidats sur les méthodes d'évaluation utilisées.\n• Information du CSE avant toute mise en œuvre de techniques de recrutement.\n• Respect de la RGPD et recommandations CNIL (conservation des données max 2 ans sauf accord)."}], "qs": [{"id": "u1_q1", "lvl": 1, "type": "qcm", "p": "Selon l'article L. 1221-6 du Code du travail, les informations demandées à un candidat doivent :", "o": ["Avoir un lien direct et nécessaire avec l'emploi proposé ou l'évaluation des aptitudes", "Couvrir l'ensemble du parcours personnel et familial du candidat", "Inclure systématiquement son avis politique et ses projets d'adhésion syndicale", "Être communiquées aux concurrents de l'entreprise"], "a": 0, "e": "Le questionnaire et les entretiens doivent exclusivement servir à évaluer la capacité à occuper l'emploi proposé."}, {"id": "u1_q2", "lvl": 1, "type": "vf", "p": "L'employeur peut utiliser une technique d'évaluation (ex: test de personnalité) sans en informer au préalable le candidat.", "o": ["Vrai", "Faux"], "a": 1, "e": "Faux. Le candidat doit être expressément informé des méthodes d'évaluation avant leur administration."}, {"id": "u1_q3", "lvl": 2, "type": "qcm", "p": "Quelle est la durée maximale de conservation des données d'un candidat non retenu préconisée par la CNIL sans accord écrit explicite ?", "o": ["2 ans", "5 ans", "6 mois", "Indéfiniment"], "a": 0, "e": "Sauf accord formel du candidat pour maintenir son CV dans un vivier, les données doivent être détruites sous 2 ans."}, {"id": "u1_q4", "lvl": 2, "type": "hole", "p": "Le _____ doit être obligatoirement informé préalable à la mise en place de moyens et techniques de recrutement.", "o": ["CSE (Comité Social et Économique)", "Tribunal de de Commerce", "Préfet de région", "Syndicat départemental"], "a": 0, "e": "Le CSE dispose d'un droit d'information et de consultation sur les méthodes de recrutement."}, {"id": "u1_q5", "lvl": 3, "type": "cas", "p": "Un recruteur demande à une candidate lors d'un entretien si elle compte avoir des enfants dans les 2 ans à venir pour anticiper son remplacement. Analysez la légalité.", "o": [], "a": 0, "e": "Cette question porte atteinte à la vie privée (art. L. 1221-6) et constitue un motif de discrimination fondée sur le sexe/état de grossesse (art. L. 1132-1). La candidate a le droit de ne pas répondre ou de donner une réponse inexacte sans commettre de faute.", "rubric": ["Souligner le défaut de lien direct avec le poste.", "Citer la violation de la vie privée et l'interdiction des discriminations sexuées.", "Rappeler le droit du candidat à ne pas répondre ou à mentir face à une question illégale."]}]}, {"id": 2, "n": 2, "title": "Libre choix de l'employeur et limites du recrutement", "sub": "Principe de non-discrimination, motifs interdits, testing et débauchage", "lessons": [{"t": "Liberté et limites légales", "c": "• Principe général : Liberté d'embauche de l'employeur.\n• Limite stricte : Interdiction absolue de discrimination (art. L. 1132-1 : origines, sexe, âge, état de santé, handicap, opinions, convictions, etc.).\n• Exception : Différences de traitement justifiées par une exigence professionnelle essentielle et déterminante.\n• Débauchage : Autorisé en principe (libre concurrence), sauf s'il est qualifié de déloyal (manœuvres fautives, désorganisation de l'entreprise concurrente)."}], "qs": [{"id": "u2_q1", "lvl": 1, "type": "qcm", "p": "Combien de motifs de discrimination sont formellement prohibés par le Code du travail (art. L. 1132-1) ?", "o": ["Plus de 25 motifs (origine, sexe, âge, orientation sexuelle, état de santé...)", "Uniquement 3 motifs (race, religion, sexe)", "Aucun motif n'est inscrit dans la loi", "Seulement les critères physiques"], "a": 0, "e": "La loi française énumère plus de 25 critères de discrimination strictement interdits."}, {"id": "u2_q2", "lvl": 1, "type": "vf", "p": "La preuve d'une discrimination à l'embauche peut être rapportée par la méthode du 'testing'.", "o": ["Vrai", "Faux"], "a": 0, "e": "Vrai. La Cour de cassation et la loi pénale reconnaissent la validité du testing comme mode de preuve."}, {"id": "u2_q3", "lvl": 2, "type": "qcm", "p": "À quelle condition le débauchage d'un salarié d'une entreprise concurrente devient-il illégal ?", "o": ["S'il s'accompagne de manœuvres déloyales visant à désorganiser le concurrent", "Dès lors que le salaire proposé est supérieur de 10%", "Dès que le salarié quitte son poste avec un préavis", "Le débauchage est toujours strictement interdit par le Code du travail"], "a": 0, "e": "La liberté du travail permet de changer d'employeur. Seules la déloyauté et la désorganisation intentionnelle sont fautives."}, {"id": "u2_q4", "lvl": 2, "type": "assoc", "p": "Faites correspondre les éléments suivants :", "o": ["Testing -> Preuve de discrimination ; Débauchage déloyal -> Désorganisation ; Exigence essentielle -> Exception légale", "Testing -> Sanction pénale ; Débauchage -> Toujours licite ; Exigence essentielle -> Interdiction absolue", "Testing -> Formalité Urssaf ; Débauchage -> Formations ; Exigence essentielle -> CSE", "Toutes ces propositions sont erronées"], "a": 0, "e": "Le testing est une preuve, la déloyauté désorganise, et l'exigence essentielle permet des exceptions licites."}, {"id": "u2_q5", "lvl": 3, "type": "cas", "p": "Un directeur d'EHPAD écarte la candidature d'un infirmier de 60 ans sous prétexte qu'il 'ne s'adaptera pas au rythme et à l'équipe jeune'. Le candidat saisit le Conseil de prud'hommes. Quel est le problème et la règle applicable ?", "o": [], "a": 0, "e": "Il s'agit d'une discrimination manifeste fondée sur l'âge (art. L. 1132-1). L'argument du rythme reposant sur des stéréotypes liés à l'âge ne constitue pas une exigence professionnelle essentielle et déterminante. La décision est nulle.", "rubric": ["Identifier la discrimination fondée sur l'âge.", "Rappeler le principe de nullité de la décision de refus d'embauche discriminatoire.", "Préciser la charge de la preuve aménagée au profit du candidat."]}]}, {"id": 3, "n": 3, "title": "Moyens de recrutement et promesse d'embauche", "sub": "Offre de contrat vs Promesse unilatérale, opportunités et voies d'accès", "lessons": [{"t": "Offre de contrat vs Promesse unilatérale", "c": "Depuis la réforme du droit des contrats (2016 / Jurisprudence 2017) :\n• OFFRE DE CONTRAT DE TRAVAIL : Propose l'emploi. L'employeur peut se rétracter librement avant l'acceptation (si dans le délai laissé). La rétractation empêche la formation du contrat.\n• PROMESSE UNILATÉRALE DE CONTRAT : L'employeur s'engage et accorde au salarié le droit d'opter. La rétractation de l'employeur durant le délai n'empêche PAS la formation du contrat -> Produit les effets d'un LICENCIEMENT SANS CAUSE RÉELLE ET SÉRIEUSE."}], "qs": [{"id": "u3_q1", "lvl": 1, "type": "qcm", "p": "Si l'employeur se rétracte après avoir transmis une PROMESSE UNILATÉRALE de contrat de travail, la rupture produit les effets :", "o": ["D'un licenciement sans cause réelle et sérieuse", "D'une annulation simple sans dommages et intérêts", "D'une démission du salarié", "D'une rupture pour cas de force majeure"], "a": 0, "e": "La promesse unilatérale vaut contrat formé. Sa rétractation équivaut juridiquement à un licenciement injustifié."}, {"id": "u3_q2", "lvl": 1, "type": "vf", "p": "La rétractation d'une simple OFFRE de contrat de travail durant le délai laissé au candidat empêche la conclusion du contrat.", "o": ["Vrai", "Faux"], "a": 0, "e": "Vrai. Mais l'employeur rétractant de manière abusive peut être condamné à des dommages et intérêts (responsabilité délictuelle)."}, {"id": "u3_q3", "lvl": 2, "type": "qcm", "p": "Une offre d'emploi diffusée par un organisme public ou une entreprise privée doit être obligatoirement :", "o": ["Rédigée en langue française et exempte de mentions discriminatoires", "Rédigée en anglais si le chiffre d'affaires dépasse 1 million d'euros", "Validée préalablement par l'inspection du travail", "Réservée en priorité aux personnes de nationalité française"], "a": 0, "e": "Le Code du travail impose la rédaction en français et l'absence totale de critères discriminatoires."}, {"id": "u3_q4", "lvl": 2, "type": "hole", "p": "La distinction jurisprudentielle majeure de 2017 sépare l'offre de contrat de la _____ unilatérale de contrat de travail.", "o": ["promesse", "décision", "convention", "rupture"], "a": 0, "e": "La promesse unilatérale engage définitivement l'employeur contrairement à la simple offre."}, {"id": "u3_q5", "lvl": 3, "type": "cas", "p": "La clinique X envoie par e-mail à M. Paul : 'Nous vous confirmons votre engagement comme cadre de santé dès le 1er novembre, salaire 3500€ brut. Répondez sous 8 jours'. 2 jours plus tard, la clinique annule. M. Paul demande réparation. Quelle qualification retenir ?", "o": [], "a": 0, "e": "Il s'agit d'une PROMESSE UNILATÉRALE de contrat de travail car elle précise l'emploi, la date de prise de fonction, la rémunération et manifeste la volonté d'être lié. La rétractation postérieure vaut licenciement sans cause réelle et sérieuse. M. Paul a droit aux indemnités de préavis et indemnités prud'homales.", "rubric": ["Qualifier l'acte de promesse unilatérale (éléments précis : poste, salaire, date).", "Expliquer que la rétractation est inopérante pour bloquer le contrat.", "Déduire les conséquences financières (indemnités de licenciement sans cause réelle et sérieuse)."]}]}, {"id": 4, "n": 4, "title": "Formalités d'embauche", "sub": "Priorités d'embauche, DPAE, VIP / Examen d'aptitude, écrit et contrat", "lessons": [{"t": "Les formalités obligatoires d'embauche", "c": "1. DPAE (Déclaration Préalable À l'Embauche) : adressée à l'URSSAF dans les 8 jours AVANT la prise de poste.\n2. VIP (Visite d'Information et de Prévention) : dans les 3 mois à compter de l'embauche (ou Examen médical d'aptitude AVANT la prise de poste pour les postes à risques).\n3. Inscription sur le Registre Unique du Personnel (RUP).\n4. Remise d'un contrat écrit (obligatoire pour CDD, Temps partiel ; recommandation stricte pour CDI)."}], "qs": [{"id": "u4_q1", "lvl": 1, "type": "qcm", "p": "Dans quel délai la DPAE doit-elle être transmise à l'Urssaf par l'employeur ?", "o": ["Dans les 8 jours qui précèdent l'embauche et au plus tard au moment de la prise de poste", "Dans les 15 jours suivant la prise de poste", "À la fin de la période d'essai", "Le dernier jour du mois d'embauche"], "a": 0, "e": "La DPAE doit impérativement précéder la prise de fonction effective du salarié."}, {"id": "u4_q2", "lvl": 1, "type": "qcm", "p": "Dans quel délai la Visite d'Information et de Prévention (VIP) doit-elle intervenir pour un poste classique ?", "o": ["Dans un délai maximum de 3 mois à compter de la prise effective du poste", "Avant le premier jour de travail obligatoirement", "Dans les 12 mois suivant l'embauche", "Uniquement en cas d'accident du travail"], "a": 0, "e": "La VIP doit être réalisée dans un délai maximal de 3 mois (sauf suivi individuel renforcé pour postes à risques)."}, {"id": "u4_q3", "lvl": 2, "type": "vf", "p": "Un contrat de travail à temps plein en CDI non écrit est présumé être un CDI à temps plein.", "o": ["Vrai", "Faux"], "a": 0, "e": "Vrai. L'écrit n'est pas une condition de validité du CDI à temps complet (contrat consensuel), mais la preuve écrite est exigée pour les CDD et temps partiel."}, {"id": "u4_q4", "lvl": 2, "type": "hole", "p": "L'absence intentionnelle de DPAE expose l'employeur au délit de travail _____.", "o": ["dissimulé", "fictif", "temporaire", "précaire"], "a": 0, "e": "Omettre délibérément la DPAE constitue une dissimulation d'emploi salarié."}, {"id": "u4_q5", "lvl": 3, "type": "cas", "p": "Un salarié est embauché sans DPAE ni contrat écrit. Après un contrôle de l'Inspection, l'employeur prétend que le salarié était 'en stage bénévole d'essai'. Résolvez la situation.", "o": [], "a": 0, "e": "En l'absence de contrat écrit et de DPAE, la relation est présumée être un CDI à temps complet sous le statut de salarié. L'absence de DPAE caractérise le délit de travail dissimulé par dissimulation d'emploi salarié (sanctions pénales, civiles et administratives).", "rubric": ["Identifier la présomption de CDI à temps plein.", "Qualifier le délit de travail dissimulé (défaut de DPAE).", "Énumérer les sanctions encourues (6 mois de salaire d'indemnité forfaitaire, sanctions pénales)."]}]}, {"id": 5, "n": 5, "title": "Travail dissimulé", "sub": "Formes de dissimulation, marchandage, prêt illicite et sanctions", "lessons": [{"t": "Définition et typologie du travail dissimulé", "c": "• Dissimulation d'activité : Non-immatriculation au RCS ou au répertoire […]"}], "qs": []}];
+const esc = s => String(s==null?'':s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const shuffle = a => { const r=[...a]; for(let i=r.length-1;i>0;i--){ const j=Math.random()*(i+1)|0; [r[i],r[j]]=[r[j],r[i]]; } return r; };
+const $ = id => document.getElementById(id);
+const app = $('app');
+const KEY = 'revision-' + CFG.key;
+const TYPES = {qcm:"QCM", vf:"Vrai / Faux", hole:"Texte à trous", assoc:"Association", cas:"Cas pratique"};
+const unitById = id => UNITS.find(u => u.id === id);
+const totalQ = UNITS.reduce((n,u) => n + u.qs.length, 0);
+const blank = () => ({units:{}, elapsed:0, cur:null, exam:{best:null, hist:[]}});
+let S = blank();
+try { const v = JSON.parse(localStorage.getItem(KEY) || 'null'); if (v && typeof v === 'object') S = Object.assign(blank(), v); } catch(e) {}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch(e) {} };
+const stat = id => S.units[id] || (S.units[id] = {ans:0, ok:0, best:0, total:0, done:false});
+const PASS = 80;
+const quizUnits = UNITS.filter(u => u.qs.length);
+const pctOf = r => r ? (r.pct != null ? r.pct : (r.total ? Math.round(r.best / r.total * 100) : null)) : null;
+const passed = u => { const p = pctOf(S.units[u.id]); return p != null && p >= PASS; };
+const prevQuiz = u => { const i = UNITS.indexOf(u); for (let k = i-1; k >= 0; k--) if (UNITS[k].qs.length) return UNITS[k]; return null; };
+const unlocked = u => { const p = prevQuiz(u); return !p || (passed(p) && unlocked(p)); };
+const examOpen = () => { const last = quizUnits[quizUnits.length-1]; return !!last && passed(last) && unlocked(last); };
+let lastWrong = null;
+/* ---------- Code d'accès (site uniquement, si window.L3CODE existe) ---------- */
+const LC = window.L3CODE || null;
+const codeOk = () => { if (!LC) return true; try { return !!(JSON.parse(localStorage.getItem(LC.key) || "{}") || {})[CFG.key]; } catch(e) { return false; } };
+function lockView(){
+  setView('home', 'Cours protégé');
+  app.innerHTML = `<section class="intro"><h1>${esc(CFG.h1)}</h1><p class="lead">Ce cours est protégé. Entre son code pour l’ouvrir.</p>
+<div class="toolbar"><input class="code" id="codein" placeholder="Code du cours" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" enterkeyhint="go" aria-label="Code du cours"><button class="btn solid" data-act="code">Valider</button></div>
+<p class="codeerr" id="cerr" aria-live="polite"></p>${CFG.hub ? '<div class="toolbar"><a class="btn" href="./">Tous les cours</a></div>' : ''}</section>`;
+}
+async function codeSubmit(){
+  const i = $('codein'), er = $('cerr'); if (!i) return;
+  const v = String(i.value || '').toUpperCase().replace(/[^A-Z0-9]/g, ''); if (!v) { i.focus(); return; }
+  let ok = false;
+  try { const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(LC.salt + ':' + CFG.key + ':' + v)); ok = [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join('') === LC.h[CFG.key]; }
+  catch(err) { er.textContent = 'Vérification impossible ici : ouvre le site en ligne.'; return; }
+  if (ok) { let c = {}; try { c = JSON.parse(localStorage.getItem(LC.key) || '{}') || {}; } catch(x) {} c[CFG.key] = 1; try { localStorage.setItem(LC.key, JSON.stringify(c)); } catch(x) {} home(); }
+  else { er.textContent = 'Code incorrect.'; i.select(); }
+}
+document.addEventListener('keydown', ev => { if (ev.key === 'Enter' && ev.target && ev.target.id === 'codein') { ev.preventDefault(); codeSubmit(); } });
+
+/* ---------- Chrono ---------- */
+let tick = null;
+const p2 = n => String(n).padStart(2,'0');
+const hms = s => { s = Math.max(0, Math.floor(s)); return Math.floor(s/3600) + ':' + p2(Math.floor(s%3600/60)) + ':' + p2(s%60); };
+const ms = s => { s = Math.max(0, Math.floor(s)); return s >= 3600 ? hms(s) : p2(Math.floor(s/60)) + ':' + p2(s%60); };
+function drawClock(){
+  const c = $('clock'), f = $('fill'), sun = $('sun');
+  const span = CFG.countdown || CFG.goal;
+  if (CFG.countdown) {
+    const left = CFG.countdown - S.elapsed;
+    c.textContent = (left < 0 ? '+' : '') + hms(Math.abs(left));
+    c.classList.toggle('over', left < 0);
+  } else c.textContent = ms(S.elapsed);
+  const pct = Math.min(100, S.elapsed / span * 100) + '%';
+  f.style.width = pct; if (sun) sun.style.left = pct;
+}
+function startTimer(){
+  if (tick) return;
+  tick = setInterval(() => { S.elapsed++; drawClock(); if (S.elapsed % 5 === 0) save(); }, 1000);
+  const pz = $('pz'); pz.hidden = false; pz.textContent = 'Pause';
+}
+function stopTimer(){ clearInterval(tick); tick = null; save(); }
+$('pz').addEventListener('click', () => {
+  if (tick) { stopTimer(); $('pz').textContent = 'Reprendre'; } else startTimer();
+});
+document.addEventListener('visibilitychange', () => { if (document.hidden) save(); });
+
+function setView(v, hint){ document.body.dataset.view = v; $('hint').textContent = hint || ''; window.scrollTo(0,0); }
+
+/* ---------- Accueil ---------- */
+function home(){
+  if (!codeOk()) return lockView();
+  setView('home', 'Prêt pour la révision');
+  if (!S.exam) S.exam = {best:null, hist:[]};
+  const doneN = quizUnits.filter(passed).length;
+  let ans = 0, ok = 0; Object.values(S.units).forEach(r => { ans += r.ans||0; ok += r.ok||0; });
+  let h = `<section class="intro"><h1>${esc(CFG.h1)}</h1>
+<p class="lead">${UNITS.length} unités, ${totalQ} questions. Chaque réponse est corrigée et expliquée. 80 % au quiz d’une unité ouvre la suivante.${CFG.countdown ? ' Le chrono de 2 h 30 démarre au premier quiz.' : ''}</p>
+<div class="toolbar">${CFG.hub ? '<a class="btn" href="./">Tous les cours</a>' : ''}<button class="btn danger" data-act="reset">Tout remettre à zéro</button></div></section>`;
+  if (CFG.dash) h += `<div class="dash">
+<div class="dcard"><div class="dval">${doneN}/${quizUnits.length}</div><div class="dlbl">Unités validées</div></div>
+<div class="dcard"><div class="dval">${ans ? Math.round(ok/ans*100) + ' %' : '–'}</div><div class="dlbl">Bonnes réponses</div></div>
+<div class="dcard"><div class="dval">${ans}</div><div class="dlbl">Réponses données</div></div>
+<div class="dcard"><div class="dval">${ms(S.elapsed)}</div><div class="dlbl">Temps de révision</div></div></div>`;
+  if (S.cur) {
+    const cu = S.cur.uid != null ? unitById(S.cur.uid) : null;
+    const label = S.cur.exam ? 'Examen blanc' : S.cur.errExam ? 'Mes erreurs, examen blanc' : (S.cur.err ? 'Mes erreurs, unité ' + cu.n : 'Unité ' + cu.n + ' : ' + cu.title);
+    h += `<div class="card resume"><h2>Reprendre là où tu t’es arrêté</h2><p class="meta">${esc(label)}, question ${Math.min(S.cur.idx+1, S.cur.order.length)} sur ${S.cur.order.length}</p>
+<div class="sact"><button class="btn solid" data-act="resume">Reprendre</button><button class="btn" data-act="drop">Abandonner</button></div></div>`;
+  }
+  const now = UNITS.find(u => u.qs.length && unlocked(u) && !passed(u));
+  const groups = [];
+  UNITS.forEach(u => { const g = CFG.group ? u.course : 'Programme'; let x = groups.find(y => y.g === g); if (!x) groups.push(x = {g, us:[]}); x.us.push(u); });
+  groups.forEach(gr => {
+    h += `<div class="card"><h2>${esc(gr.g)}</h2><ol class="steps">`;
+    gr.us.forEach(u => {
+      const open = unlocked(u), ok = u.qs.length > 0 && passed(u), p = pctOf(S.units[u.id]);
+      const cls = (ok ? ' done' : '') + (open ? '' : ' locked') + (now === u ? ' now' : '');
+      const sub = `<span class="sub">${esc(u.sub)}</span>`;
+      let meta = u.qs.length ? u.qs.length + (u.qs.length > 1 ? ' questions' : ' question') : 'Fiche seule, pas de questions pour cette unité';
+      if (p != null) meta += `, meilleur ${p} %`;
+      let act = '';
+      if (open) {
+        if (u.lessons && u.lessons.length) act += `<button class="btn" data-act="lesson" data-id="${u.id}">Lire la fiche</button>`;
+        if (u.qs.length) act += `<button class="btn solid" data-act="quiz" data-id="${u.id}">${p != null ? 'Refaire le quiz' : 'Commencer le quiz'}</button>`;
+        act = `<div class="sact">${act}</div>`;
+      } else act = `<div class="meta">S’ouvre après 80 % au quiz de l’unité ${prevQuiz(u).n}.</div>`;
+      h += `<li class="step${cls}"><div class="num" aria-hidden="true">${ok ? '✓' : open ? u.n : '🔒'}</div><div class="sbody"><div class="stitle">${esc(u.title)}${CFG.subInline ? sub : ''}</div>${CFG.subInline ? '' : sub}<div class="meta">${meta}</div>${act}</div></li>`;
+    });
+    h += `</ol></div>`;
+  });
+  const eo = examOpen(), eb = S.exam.best, lastQ = quizUnits[quizUnits.length-1];
+  const nE = Math.min(CFG.examN, totalQ);
+  h += `<div class="card"><h2>Examen blanc</h2><ol class="steps"><li class="step${eb != null && eb >= PASS ? ' done' : ''}${eo ? '' : ' locked'}${eo && !now && !(eb >= PASS) ? ' now' : ''}"><div class="num" aria-hidden="true">${eb != null && eb >= PASS ? '✓' : eo ? UNITS.length + 1 : '🔒'}</div><div class="sbody"><div class="stitle">Examen blanc</div>
+<div class="meta">${nE} questions tirées au sort parmi les ${totalQ}. Nouveau tirage à chaque lancement.</div>${S.exam.hist.length ? `<div class="meta">Dernières notes : ${S.exam.hist.map(x => x + ' %').join(', ')}</div>` : ''}
+${eo ? `<div class="sact"><button class="btn solid" data-act="exam">Passer l’examen blanc</button></div>` : `<div class="meta">S’ouvre après 80 % au quiz de l’unité ${lastQ ? lastQ.n : ''}.</div>`}</div></li></ol></div>`;
+  app.innerHTML = h;
+}
+
+/* ---------- Fiche ---------- */
+function lesson(id){
+  const u = unitById(id); startTimer();
+  setView('lesson', 'Fiche : ' + u.title);
+  let h = `<div class="bar"><h1>${esc(u.title)}</h1><span class="meta">Unité ${u.n}</span></div>`;
+  h += u.lessons.map(l => `<div class="card"><h2>${esc(l.t)}</h2><div class="lc">${esc(l.c)}</div></div>`).join('');
+  h += `<div class="toolbar">` + (u.qs.length ? `<button class="btn solid big" data-act="quiz" data-id="${u.id}">Passer au quiz</button>` : `<button class="btn" data-act="home">Retour à l’accueil</button>`) + `</div>`;
+  app.innerHTML = h;
+}
+
+/* ---------- Quiz ---------- */
+function startQuiz(uid){
+  const u = unitById(uid);
+  S.cur = {uid, order: u.qs.map((_,i) => [uid,i]), idx:0, res:[]};
+  save(); startTimer(); renderQ();
+}
+function startExam(){
+  const pool = []; UNITS.forEach(u => u.qs.forEach((_,i) => pool.push([u.id,i])));
+  S.cur = {exam:true, order: shuffle(pool).slice(0, Math.min(CFG.examN, pool.length)), idx:0, res:[]};
+  save(); startTimer(); renderQ();
+}
+function current(){ const [uid,qi] = S.cur.order[S.cur.idx]; const u = unitById(uid); return {u, q:u.qs[qi], uid, qi}; }
+function renderQ(){
+  const cur = S.cur;
+  if (cur.idx >= cur.order.length) return end();
+  startTimer();
+  const {u, q} = current(); const type = q.type || 'qcm';
+  setView('quiz', cur.exam ? 'Examen blanc' : cur.errExam ? 'Mes erreurs, examen blanc' : (cur.err ? 'Mes erreurs : ' : '') + u.title);
+  let h = `<div class="bar"><h1>${cur.exam ? 'Examen blanc' : cur.errExam ? 'Mes erreurs' : (cur.err ? 'Mes erreurs, unité ' : 'Unité ') + u.n}</h1><span class="meta">Question ${cur.idx+1} / ${cur.order.length}</span></div>
+<div class="prog"><i style="width:${cur.idx / cur.order.length * 100}%"></i></div><div class="q">`;
+  if (q.type || cur.exam || cur.errExam) h += `<div class="qhead">${q.type ? `<span class="tag">${TYPES[type] || type}</span>` : ''}${q.lvl ? `<span class="tag">Niveau ${q.lvl}</span>` : ''}${cur.exam || cur.errExam ? `<span class="tag">Unité ${u.n}</span>` : ''}</div>`;
+  h += `<div class="qtxt">${esc(q.p)}</div></div>`;
+  if (type === 'cas') {
+    h += `<textarea class="input-open" id="open" placeholder="Rédige ta réponse ici, puis compare avec le corrigé."></textarea>
+<div class="toolbar" id="casbar"><button class="btn solid" data-act="reveal">Voir le corrigé</button></div>`;
+  } else {
+    const idxs = q.o.map((_,i) => i);
+    h += `<div class="opts">` + (type === 'vf' ? idxs : shuffle(idxs)).map(i => `<button class="opt" data-act="pick" data-i="${i}">${esc(q.o[i])}</button>`).join('') + `</div>`;
+  }
+  h += `<div class="fb" id="fb" aria-live="polite"></div>`;
+  app.innerHTML = h;
+}
+function record(ok, pick){
+  const {uid, qi} = current();
+  S.cur.res.push({uid, qi, ok, pick});
+  const r = stat(uid); r.ans++; if (ok) r.ok++;
+  S.cur.idx++; save();
+}
+function nextBtn(){ const last = S.cur.idx >= S.cur.order.length; return `<div class="toolbar next"><button class="btn solid" data-act="next">${last ? 'Voir mon résultat' : 'Question suivante'}</button></div>`; }
+function pick(i){
+  const {q} = current(); const ok = i === q.a;
+  app.querySelectorAll('.opt').forEach(b => { b.disabled = true; const k = +b.dataset.i; if (k === q.a) b.classList.add('ok'); else if (k === i) b.classList.add('ko'); });
+  record(ok, i);
+  $('fb').innerHTML = `<div class="verdict ${ok ? 'good' : 'bad'}">${ok ? 'Bonne réponse' : 'Mauvaise réponse'}</div><div class="expl">${esc(q.e)}</div>` + nextBtn();
+}
+function rubric(q){ return q.rubric && q.rubric.length ? `<div class="rubric"><strong>Points attendus</strong><ul>${q.rubric.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>` : ''; }
+function reveal(){
+  const {q} = current();
+  $('casbar').remove();
+  $('fb').innerHTML = `<div class="expl">${esc(q.e)}</div>${rubric(q)}
+<div class="toolbar next" id="selfbar"><button class="btn solid" data-act="self" data-ok="1">J’ai les points clés</button><button class="btn" data-act="self" data-ok="0">À retravailler</button></div>`;
+}
+function selfAssess(ok){
+  record(ok, null);
+  $('selfbar').outerHTML = `<div class="verdict ${ok ? 'good' : 'bad'}">${ok ? 'Validé' : 'À retravailler'}</div>` + nextBtn();
+}
+
+/* ---------- Résultat ---------- */
+function end(){
+  const cur = S.cur; const n = cur.res.length; const ok = cur.res.filter(r => r.ok).length;
+  const pct = n ? Math.round(ok/n*100) : 0;
+  const wrong = cur.res.filter(r => !r.ok);
+  lastWrong = wrong.length ? {uid: cur.uid, exam: !!(cur.exam || cur.errExam), order: wrong.map(r => [r.uid, r.qi])} : null;
+  let msg = '', nxBtn = '', retry = '';
+  if (cur.exam) {
+    if (!S.exam) S.exam = {best:null, hist:[]};
+    S.exam.hist = S.exam.hist.concat([pct]).slice(-5); if (S.exam.best == null || pct > S.exam.best) S.exam.best = pct;
+    msg = pct >= 90 ? 'Excellent : tout est acquis.' : pct >= PASS ? 'Réussi. Revois tes erreurs pour viser 100 %.' : 'Pas encore : revois les unités de tes erreurs, puis relance. Les questions seront différentes.';
+    retry = `<button class="btn" data-act="exam">Nouvel examen blanc</button>`;
+  } else if (cur.err) {
+    msg = pct === 100 ? 'Toutes tes erreurs sont corrigées.' : 'Il reste des erreurs : relis les explications ci-dessous.';
+    retry = cur.errExam ? `<button class="btn" data-act="exam">Nouvel examen blanc</button>` : `<button class="btn" data-act="quiz" data-id="${cur.uid}">Refaire le quiz complet</button>`;
+  } else {
+    const u = unitById(cur.uid), r = stat(cur.uid), prev = pctOf(r);
+    r.total = n; r.best = Math.max(r.best||0, ok); r.pct = prev == null ? pct : Math.max(prev, pct); r.done = r.pct >= PASS;
+    const nxU = UNITS[UNITS.indexOf(u) + 1];
+    msg = pct >= PASS ? (nxU ? `Réussi : l’unité ${nxU.n} est ouverte.` : 'Réussi : l’examen blanc est ouvert.') : `Il faut 80 % (${Math.ceil(n*.8)}/${n}). Révise tes erreurs, puis refais le quiz.`;
+    if (pct >= PASS) nxBtn = nxU ? `<button class="btn solid" data-act="${nxU.qs.length ? 'quiz' : 'lesson'}" data-id="${nxU.id}">Unité ${nxU.n}</button>` : `<button class="btn solid" data-act="exam">Examen blanc</button>`;
+    retry = `<button class="btn" data-act="quiz" data-id="${cur.uid}">Refaire le quiz</button>`;
+  }
+  S.cur = null; save();
+  setView('end', 'Résultat');
+  const errBtn = wrong.length ? `<button class="btn${pct >= PASS ? '' : ' solid'}" data-act="errs">Refaire mes ${wrong.length} erreur${wrong.length > 1 ? 's' : ''}</button>` : '';
+  let h = `<div class="end"><p class="score">${pct} %</p><p class="meta">${ok}/${n} bonnes réponses</p><h1>${msg}</h1>
+<div class="toolbar">${nxBtn}${errBtn}${retry}<button class="btn" data-act="home">Accueil</button></div></div>`;
+  if (wrong.length) {
+    h += `<div class="errs"><h2>Correction</h2>`;
+    wrong.forEach(r => {
+      const u = unitById(r.uid), q = u.qs[r.qi];
+      h += `<div class="corr"><div class="qtxt">${esc(q.p)}</div>` +
+        (r.pick === null ? `<div class="cbad">Marqué « à retravailler »</div>${rubric(q)}` :
+         `<div class="cbad">Ta réponse : ${esc(q.o[r.pick])}</div><div class="cgood">Bonne réponse : ${esc(q.o[q.a])}</div>`) +
+        `<div class="expl">${esc(q.e)}</div></div>`;
+    });
+    h += `</div>`;
+  }
+  app.innerHTML = h;
+}
+
+/* ---------- Actions ---------- */
+document.addEventListener('click', ev => {
+  const b = ev.target.closest('[data-act]'); if (!b) return;
+  const act = b.dataset.act, id = b.dataset.id !== undefined ? +b.dataset.id : null;
+  if (!codeOk()) { if (act === 'code') codeSubmit(); return; }
+  if (act === 'quiz') { const u = unitById(id); if (u && unlocked(u)) startQuiz(id); }
+  else if (act === 'lesson') { const u = unitById(id); if (u && unlocked(u)) lesson(id); }
+  else if (act === 'exam') { if (examOpen()) startExam(); }
+  else if (act === 'errs') { if (lastWrong) { S.cur = {uid: lastWrong.exam ? null : lastWrong.uid, err: true, errExam: lastWrong.exam, order: lastWrong.order, idx:0, res:[]}; save(); startTimer(); renderQ(); } }
+  else if (act === 'pick') pick(+b.dataset.i);
+  else if (act === 'reveal') reveal();
+  else if (act === 'self') selfAssess(b.dataset.ok === '1');
+  else if (act === 'next') renderQ();
+  else if (act === 'resume') renderQ();
+  else if (act === 'drop') { S.cur = null; save(); home(); }
+  else if (act === 'home') home();
+  else if (act === 'reset') {
+    if (!b.classList.contains('armed')) {
+      b.classList.add('armed'); b.textContent = 'Confirmer la remise à zéro';
+      setTimeout(() => { if (b.isConnected) { b.classList.remove('armed'); b.textContent = 'Tout remettre à zéro'; } }, 4000);
+      return;
+    }
+    stopTimer(); S = blank(); save(); $('pz').hidden = true; drawClock(); home();
+  }
+});
+$('homeBtn').addEventListener('click', home);
+drawClock(); home();
+})();
+
+</script>
+<script>if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(function(){});}</script>
+</body>
+</html>
